@@ -3,47 +3,73 @@
    >>> SVE LINKOVE MIJENJAŠ SAMO OVDJE <<<
    ========================================================= */
 const CFG = {
-  youtube:   "https://www.youtube.com/@krscanskazajednicasibenik",  // TODO: ako bend ima svoj kanal, zamijeni
-  spotify:   "",                                                     // TODO: Spotify artist URL
-  instagram: "",                                                     // TODO: Instagram profil
+  youtube:   "https://www.youtube.com/@isaiah3580",
+  spotify:   "https://open.spotify.com/artist/2w8mKqBdzveJeXG5ONq4vE",
+  instagram: "https://www.instagram.com/isaiah35music/",
   email:     "isaiah35music@gmail.com",
   phone:     "",                                                     // TODO: +385...
   heroVideo: "assets/video/hero",
-  featured:  "dvfysw8bgAg"
+  featured:  "QsXkohOEkKs"
 };
 
-/* Pjesme — sve su obrade, originalni autori se navode */
+/* Pjesme — newest first. own:true = autorska pjesma benda */
 const SONGS = [
-  { id:"dvfysw8bgAg", t:"BLAGOSLOV",              len:"5:47", orig:"The Blessing — Elevation Worship / Kari Jobe", feat:"ft. Andrej Grozdanov", official:true },
-  { id:"ANUEzqsSuMs", t:"ŠAPAT",                  len:"5:35", orig:"Whisper — Jason Upton" },
-  { id:"AftINgQKIz0", t:"POBJEDNIK JE ISUS KRIST", len:"5:15", orig:"Victory Belongs to Jesus — Todd Dulaney" },
-  { id:"yyCjM1akmzc", t:"PREDAJEM TUGU",           len:"7:07", orig:"Trading My Sorrows — Darrell Evans", feat:"w/ Andrea Gelemanović" }
+  { id:"QsXkohOEkKs", t:"HVALA TI",                 len:"3:12", yr:"2025", own:true,
+    hr:"glazba i tekst: Josip Batinica", en:"music & lyrics: Josip Batinica" },
+  { id:"IogFZvH5sGI", t:"BUDITE JAKI",              len:"3:47", yr:"2025", own:true,
+    hr:"Mate Skračić / Jakov Šeneta · tekst po Iz 35,1–6",
+    en:"Mate Skračić / Jakov Šeneta · lyrics from Isaiah 35:1–6" },
+  { id:"KzQy8VaEhEc", t:"KAD KAŽEŠ: DA!",           len:"4:30", yr:"2024", own:true, feat:"ft. Andrej Grozdanov",
+    hr:"glazba i tekst: Mateja Šeneta Skračić", en:"music & lyrics: Mateja Šeneta Skračić" },
+  { id:"4t1eEM37MgA", t:"IMELA (Hvala)",            len:"5:58", yr:"2024",
+    hr:"obrada: Thank You — Nathaniel Bassey ft. Enitan Adaba",
+    en:"cover of: Thank You — Nathaniel Bassey ft. Enitan Adaba" },
+  { id:"EYmLB_O4GPY", t:"BLAGOSLOV",                len:"5:47", yr:"2022", feat:"ft. Andrej Grozdanov",
+    hr:"obrada: The Blessing — Elevation Worship / Kari Jobe",
+    en:"cover of: The Blessing — Elevation Worship / Kari Jobe" },
+  { id:"JQZpy_VKs8s", t:"ŠAPAT",                    len:"5:35", yr:"2022",
+    hr:"obrada: Whisper — Jason Upton", en:"cover of: Whisper — Jason Upton" },
+  { id:"ncLOHtwb-kg", t:"POBJEDNIK JE ISUS KRIST",  len:"5:15", yr:"2022",
+    hr:"obrada: Victory Belongs to Jesus — Todd Dulaney",
+    en:"cover of: Victory Belongs to Jesus — Todd Dulaney" },
+  { id:"yyCjM1akmzc", t:"PREDAJEM TUGU",            len:"7:07", yr:"2022", feat:"w/ Andrea Gelemanović",
+    hr:"obrada: Trading My Sorrows — Darrell Evans",
+    en:"cover of: Trading My Sorrows — Darrell Evans" }
 ];
 
 const MEMBERS = [
-  { n:"Mateja Šeneta Skračić", hr:"vokal",                          en:"vocals" },
-  { n:"Mate Skračić",          hr:"akustična gitara, klavijature",   en:"acoustic guitar, keys" },
-  { n:"Marijan Kuvačić",       hr:"udaraljke, produkcija",          en:"percussion, production" }
+  { n:"Mateja Šeneta Skračić", hr:"vodeći vokal",                  en:"lead vocals" },
+  { n:"Srđana Pažanin",        hr:"vokal",                          en:"vocals" },
+  { n:"Petra Mikulić",         hr:"vokal, klavijature",             en:"vocals, keyboards" },
+  { n:"Judita Kočiš",          hr:"vokal, klavijature",             en:"vocals, keyboards" },
+  { n:"Mate Skračić",          hr:"akustična i električna gitara",  en:"acoustic & electric guitar" },
+  { n:"David Delić",           hr:"akustična gitara",               en:"acoustic guitar" },
+  { n:"Josip Batinica",        hr:"bas-gitara, prateći vokal",      en:"bass guitar, backing vocals" },
+  { n:"Borna Jonjić",          hr:"bubnjevi i udaraljke",           en:"drums & percussion" },
+  { n:"Marijan Kuvačić",       hr:"udaraljke, truba, produkcija",   en:"percussion, trumpet, production" },
+  { n:"Daniel Althaller",      hr:"udaraljke",                      en:"percussion" }
 ];
 
 /* ================= i18n ================= */
 const T = {
   hr: {
+    "doc.title":"Isaiah 35 — worship collective iz Šibenika",
+    "doc.desc":"Isaiah 35 je kršćanski worship collective iz Šibenika, okupljen 2022. oko pjesme Budite jaki (Iz 35,1–6). Poslušaj pjesme, pogledaj nastupe i pozovi nas na svirku.",
     "skip":"Preskoči na sadržaj",
     "nav.about":"O nama","nav.music":"Glazba","nav.live":"Nastupi","nav.contact":"Kontakt",
-    "hero.kicker":"Kršćanski bend · Šibenik · od 2022.",
+    "hero.kicker":"Worship collective · Šibenik · od 2022.",
     "hero.l1":"Pustinja će","hero.l2":"procvjetati",
     "hero.verse":"„Nek' se uzraduje pustinja, zemlja sasušena.” <span>— Iz 35,1</span>",
     "hero.lede":"Sviramo da bi se Bog slavio, a ljudi ohrabrili. Novi singlovi, nastupi po Dalmaciji i poziv svakome koji traži više.",
     "hero.listen":"Slušaj sada","hero.book":"Pozovi nas na svirku",
     "about.eyebrow":"01 — O nama",
     "about.h2":"Bend koji je nastao iz jednog poglavlja",
-    "about.p1":"<strong>Isaiah 35</strong> osnovan je 2022. godine. Ime nosi po 35. poglavlju Knjige proroka Izaije — poglavlju o pustinji koja cvjeta, o vodi u bezvodnom kraju i o putu kojim se vraća onaj koji je bio izgubljen.",
-    "about.p2":"Članovi benda većinom dolaze iz Šibenika i okolice, ali ideja je od početka bila šira od jednog grada: povezati kršćanske glazbenike i zajedno raditi ono što nas je okupilo — slaviti Boga Oca kroz glazbu i širiti Radosnu vijest.",
-    "about.p3":"Sviramo u župama, na trgovima, na festivalima i svugdje gdje nas pozovu. Isti set jednako dobro leži i pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.",
+    "about.p1":"<strong>Isaiah 35</strong> okupio se 2022., ali počelo je ranije — za vrijeme izolacije Mate Skračić i Jakov Šeneta spojili su snage i napisali <em>Budite jaki<\/em>, na riječi 35. poglavlja Knjige proroka Izaije. To je prva pjesma koju su napisali članovi benda i pjesma oko koje se bend formirao. Po njoj smo uzeli i ime — u nadi da njezina poruka postane naš identitet.",
+    "about.p2":"Slavimo jednoga Boga Oca, povezujemo kršćanske glazbenike i širimo Radosnu vijest. Većina nas je iz Šibenika i okolice, ali namjera je od početka bila okupiti glazbenike istih poriva iz cijele Hrvatske i šire — i tako kroz pjesme graditi snažnu mrežu Kraljevstva na ovim prostorima.",
+    "about.p3":"Vjerujemo da nam je Isus ostavio baštinu u kojoj slijepi vide, hromi hodaju, bolesni ozdravljaju i sužnji izlaze na slobodu. Sviramo u župama, na trgovima i na festivalima — isti set jednako dobro leži pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.",
     "about.pil1.h":"Slavljenje","about.pil1.p":"Glazba je prvo molitva, a onda nastup. Tako i pišemo.",
     "about.pil2.h":"Zajedništvo","about.pil2.p":"Otvoreni smo za suradnju s glazbenicima iz cijele Hrvatske i regije.",
-    "about.rosterH":"Postava","music.coverOf":"obrada:","music.playing":"svira","about.pil3.h":"Radosna vijest","about.pil3.p":"Pjesme na hrvatskom, jasne i razumljive, za svakoga u publici.",
+    "about.rosterH":"Postava","music.own":"autorska","music.playing":"svira","about.pil3.h":"Radosna vijest","about.pil3.p":"Pjesme na hrvatskom, jasne i razumljive, za svakoga u publici.",
     "music.eyebrow":"02 — Glazba","music.h2":"Poslušaj, pa prosudi",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videi i live snimke","music.spSub":"Singlovi i playliste","music.igSub":"Najave i backstage",
@@ -61,21 +87,23 @@ const T = {
     "foot.top":"Na vrh ↑"
   },
   en: {
+    "doc.title":"Isaiah 35 — worship collective from Šibenik, Croatia",
+    "doc.desc":"Isaiah 35 is a Christian worship collective from Šibenik, Croatia, formed in 2022 around the song Budite jaki (Isaiah 35:1–6). Listen to the songs, see the shows and book the band.",
     "skip":"Skip to content",
     "nav.about":"About","nav.music":"Music","nav.live":"Live","nav.contact":"Contact",
-    "hero.kicker":"Christian band · Šibenik, Croatia · since 2022",
+    "hero.kicker":"Worship collective · Šibenik, Croatia · since 2022",
     "hero.l1":"The desert","hero.l2":"will bloom",
     "hero.verse":"“Let the wilderness and the dry land be glad.” <span>— Isaiah 35:1</span>",
     "hero.lede":"We play so that God is praised and people walk away encouraged. New singles, shows across Dalmatia, and an open invitation to anyone looking for more.",
     "hero.listen":"Listen now","hero.book":"Book the band",
     "about.eyebrow":"01 — About",
     "about.h2":"A band that grew out of one chapter",
-    "about.p1":"<strong>Isaiah 35</strong> was formed in 2022. The name comes from the 35th chapter of the Book of Isaiah — a chapter about a desert that blossoms, water in dry land, and a road home for anyone who was lost.",
-    "about.p2":"Most of the members come from Šibenik and the surrounding area, but the idea was always bigger than one town: to connect Christian musicians and do together what brought us together — praising God the Father through music and sharing the Good News.",
-    "about.p3":"We play in parishes, on town squares, at festivals, and anywhere we are invited. The same set works in front of two hundred people on a summer stage and twenty in a church.",
+    "about.p1":"<strong>Isaiah 35</strong> came together in 2022, but it started earlier — during lockdown Mate Skračić and Jakov Šeneta combined their talents and wrote <em>Budite jaki<\/em> (Be strong), on the words of the 35th chapter of the Book of Isaiah. It is the first song written by members of the band, and the song the band formed around. We took our name from it, hoping its message would become our identity.",
+    "about.p2":"We celebrate the one God the Father, connect Christian musicians and spread the Good News. Most of us are from Šibenik and the surrounding area, but the intention from day one was to gather musicians of the same motives from all over Croatia and beyond — building a strong network of the Kingdom through songs in this region.",
+    "about.p3":"We believe Jesus left us a legacy where the blind see, the lame walk, the sick are healed and the captives are set free. We play in parishes, on town squares and at festivals — the same set works in front of two hundred people on a summer stage and twenty in a church.",
     "about.pil1.h":"Worship","about.pil1.p":"The music is prayer first, a performance second. We write it that way.",
     "about.pil2.h":"Community","about.pil2.p":"Open to working with musicians from across Croatia and the wider region.",
-    "about.rosterH":"Line-up","music.coverOf":"cover of:","music.playing":"now playing","about.pil3.h":"Good News","about.pil3.p":"Songs in Croatian — plain and clear, for everyone in the room.",
+    "about.rosterH":"Line-up","music.own":"original","music.playing":"now playing","about.pil3.h":"Good News","about.pil3.p":"Songs in Croatian — plain and clear, for everyone in the room.",
     "music.eyebrow":"02 — Music","music.h2":"Press play and decide for yourself",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videos and live sets","music.spSub":"Singles and playlists","music.igSub":"Announcements and backstage",
@@ -106,6 +134,8 @@ function setLang(lang,push=true){
     if(v!=null) el.innerHTML=v;
   });
   document.documentElement.lang=lang;
+  if(d["doc.title"]) document.title=d["doc.title"];
+  const md=$('meta[name="description"]'); if(md&&d["doc.desc"]) md.setAttribute("content",d["doc.desc"]);
   $$(".lang button").forEach(b=>b.classList.toggle("is-on",b.dataset.lang===lang));
   try{localStorage.setItem("i35lang",lang)}catch(e){}
   if(push){
@@ -113,7 +143,7 @@ function setLang(lang,push=true){
     lang==="hr" ? u.searchParams.delete("lang") : u.searchParams.set("lang",lang);
     history.replaceState(null,"",u);
   }
-  applyLinks();renderTracks();renderRoster();
+  applyLinks();renderTracks();renderRoster();renderSpotify();
 }
 
 function initLang(){
@@ -207,10 +237,10 @@ function renderTracks(){
           <span class="track__p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
         </span>
         <span class="track__txt">
-          <span class="track__t">${sg.t}${sg.feat?` <em>${sg.feat}</em>`:""}</span>
-          <span class="track__o">${T[lang]["music.coverOf"]} ${sg.orig}</span>
+          <span class="track__t">${sg.t}${sg.own?` <b class="track__badge">${T[lang]["music.own"]}</b>`:""}${sg.feat?` <em>${sg.feat}</em>`:""}</span>
+          <span class="track__o">${sg[lang]||sg.hr}</span>
         </span>
-        <span class="track__len">${sg.len}</span>
+        <span class="track__len">${sg.yr}<i>${sg.len}</i></span>
       </button>`;
     ol.appendChild(li);
   });
@@ -247,6 +277,18 @@ function swapVideo(id){
   box.appendChild(i);
   markActive(id);
   box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+
+/* ================= spotify embed ================= */
+function renderSpotify(){
+  const box=$("#spotify");if(!box)return;
+  const m=(CFG.spotify||"").match(/open\.spotify\.com\/(artist|album|playlist|track)\/([A-Za-z0-9]+)/);
+  if(!m){box.hidden=true;return;}
+  box.hidden=false;
+  if(box.dataset.id===m[2])return;
+  box.dataset.id=m[2];
+  box.innerHTML=`<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0" width="100%" height="352" frameborder="0" loading="lazy" title="Isaiah 35 na Spotifyu" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture"></iframe>`;
 }
 
 /* ================= hero video ================= */

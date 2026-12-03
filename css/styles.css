@@ -58,7 +58,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .nav__in{display:flex;align-items:center;gap:20px;height:74px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--bone);flex:0 0 auto}
-.brand__mark{width:30px;height:30px;color:var(--gold);flex:0 0 auto}
+.brand__mark{width:32px;height:27px;color:var(--gold);flex:0 0 auto;transition:opacity .25s,transform .35s var(--ease)}
+.brand:hover .brand__mark{opacity:.85;transform:translateY(-1px)}
 .brand__txt{font-family:var(--ff-d);font-weight:600;font-size:21px;letter-spacing:.01em}
 
 .menu{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
@@ -370,3 +371,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .roster__l li{background:var(--ink);padding:15px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
 .roster__l strong{font-family:var(--ff-d);font-weight:600;font-size:1.04rem}
 .roster__l span{font-size:13.5px;color:var(--bone-faint);letter-spacing:.02em}
+
+/* ===== SPOTIFY ===== */
+.spotify{margin:0 0 22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--ink);min-height:352px}
+.spotify iframe{display:block;border:0;border-radius:var(--r)}
+.spotify[hidden]{display:none}
+
+/* ===== track badge / meta ===== */
+.track__badge{
+  display:inline-block;vertical-align:2px;margin-left:8px;
+  font-family:var(--ff-b);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(224,178,95,.42);border-radius:999px;padding:2px 8px;
+}
+.track__len{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.3}
+.track__len i{font-style:normal;color:rgba(244,239,230,.3);font-size:12px}
+
+/* ===== footer logo ===== */
+.foot__logo{height:112px;width:auto;opacity:.62;margin:0 0 30px}
+@media (max-width:760px){
+  .brand__logo{height:40px}
+  .foot__logo{height:74px}
+}
