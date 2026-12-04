@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=13">
 </head>
 <body>
 
@@ -91,7 +91,7 @@
     <div class="prose">
       <p data-i18n="about.p1"><strong>Isaiah 35</strong> osnovan je 2022. godine. Ime nosi po 35. poglavlju Knjige proroka Izaije - poglavlju o pustinji koja cvjeta, o vodi u bezvodnom kraju i o putu kojim se vraća onaj koji je bio izgubljen.</p>
       <p data-i18n="about.p2">Članovi benda većinom dolaze iz Šibenika i okolice, ali ideja je od početka bila šira od jednog grada: povezati kršćanske glazbenike i zajedno raditi ono što nas je okupilo - slaviti Boga Oca kroz glazbu i širiti Radosnu vijest.</p>
-      <p data-i18n="about.p3">Sviramo u župama, na trgovima, na festivalima i svugdje gdje nas pozovu. Isti set jednako dobro leži i pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.</p>
+      <p data-i18n="about.p3">Sviramo u crkvama, na trgovima, na festivalima i svugdje gdje nas pozovu. Isti set jednako dobro leži i pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.</p>
 
       <ul class="pillars">
         <li>
@@ -160,12 +160,12 @@
     <p class="eyebrow" data-i18n="live.eyebrow">03 - Nastupi</p>
     <h2 class="h2 h2--wide" data-i18n="live.h2">Gdje smo bili, gdje idemo</h2>
 
-    <div class="gal">
-      <figure class="gal__i gal__i--big"><img src="assets/img/band-1.jpg?v=2" alt="Isaiah 35 uživo - vokal pod žaruljama" loading="lazy" data-ph="1"></figure>
-      <figure class="gal__i"><img src="assets/img/band-2.jpg?v=2" alt="Isaiah 35 - vokal na pozornici" loading="lazy" data-ph="2"></figure>
-      <figure class="gal__i"><img src="assets/img/band-3.jpg?v=2" alt="Isaiah 35 na trgu u Istri" loading="lazy" data-ph="3"></figure>
-      <figure class="gal__i"><img src="assets/img/band-4.jpg?v=2" alt="Isaiah 35 - nastup na otvorenom" loading="lazy" data-ph="4"></figure>
-      <figure class="gal__i"><img src="assets/img/band-5.jpg?v=2" alt="Isaiah 35 - bend nakon svirke" loading="lazy" data-ph="5"></figure>
+    <div class="gal" id="gal">
+      <figure class="gal__i gal__i--big"><img src="assets/img/band-1.webp" data-full="assets/img/band-1-full.webp" alt="Isaiah 35 uživo - vokal pod žaruljama" loading="lazy" draggable="false" width="1400" height="933"></figure>
+      <figure class="gal__i"><img src="assets/img/band-2.webp" data-full="assets/img/band-2-full.webp" alt="Isaiah 35 - vokal na pozornici" loading="lazy" draggable="false" width="950" height="633"></figure>
+      <figure class="gal__i"><img src="assets/img/band-3.webp" data-full="assets/img/band-3-full.webp" alt="Isaiah 35 na trgu u Istri" loading="lazy" draggable="false" width="1100" height="733"></figure>
+      <figure class="gal__i"><img src="assets/img/band-4.webp" data-full="assets/img/band-4-full.webp" alt="Isaiah 35 - nastup na otvorenom" loading="lazy" draggable="false" width="950" height="633"></figure>
+      <figure class="gal__i"><img src="assets/img/band-5.webp" data-full="assets/img/band-5-full.webp" alt="Isaiah 35 - bend nakon svirke" loading="lazy" draggable="false" width="950" height="633"></figure>
     </div>
 
     <div class="gigs">
@@ -177,7 +177,7 @@
         </li>
         <li>
           <span class="gigs__d">2022 - <span data-i18n="live.now">danas</span></span>
-          <span class="gigs__t" data-i18n="live.g2">Župe, trgovi i festivali po Šibensko-kninskoj županiji</span>
+          <span class="gigs__t" data-i18n="live.g2">Trgovi, crkve i festivali po Šibensko-kninskoj županiji</span>
         </li>
       </ol>
       <p class="gigs__cta">
@@ -295,6 +295,16 @@
 }
 </script>
 
-<script src="js/main.js?v=12"></script>
+
+<!-- lightbox -->
+<div class="lb" id="lb" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galerija">
+  <div class="lb__stage"><div class="lb__img" id="lbImg"></div><div class="lb__shield"></div></div>
+  <p class="lb__cap" id="lbCap"></p>
+  <button class="lb__x" id="lbX" type="button" aria-label="Zatvori">&#215;</button>
+  <button class="lb__nav lb__nav--p" id="lbP" type="button" aria-label="Prethodna">&#8249;</button>
+  <button class="lb__nav lb__nav--n" id="lbN" type="button" aria-label="Sljedeca">&#8250;</button>
+  <p class="lb__note" data-i18n="lb.note">Fotografije © Isaiah 35 · sva prava pridržana</p>
+</div>
+<script src="js/main.js?v=13"></script>
 </body>
 </html>

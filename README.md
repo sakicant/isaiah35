@@ -53,6 +53,17 @@ Svaki ključ postoji dvaput, pod `hr` i pod `en`. U HTML-u se veže preko `data-
 Zamijeni ih fotkama — isti naziv, isti folder, gotovo. Široke ~1400 px, JPG, do ~300 KB.
 `og.jpg` (1200×675) je slika koja se vidi kad se link dijeli na društvenim mrežama.
 
+### 5b. Galerija i lightbox
+
+Slike u galeriji su WebP, u dvije verzije po fotografiji:
+`band-N.webp` (ono sto se vidi u mrezi) i `band-N-full.webp` (1800 px, otvara se na klik).
+Da zamijenis fotografiju, prepisi oba fajla i podigni `?v=` broj u `index.html`.
+
+Slike su zasticene koliko preglednik dopusta: desni klik, povlacenje i dugi pritisak
+su onemoguceni, a velika slika se crta kao CSS pozadina pa nema "Spremi sliku kao".
+**To nije prava zastita** - tko otvori alate za razvojne programere ili napravi snimku
+zaslona, doci ce do fotografije. Jedino sto stvarno stiti je vodeni zig utisnut u sliku.
+
 ### 6. Hero video
 
 `assets/video/hero.mp4` + `hero.webm` — 18,7 s, bez zvuka, montaža od 11 kadrova:

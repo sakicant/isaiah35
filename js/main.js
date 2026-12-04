@@ -66,16 +66,17 @@ const T = {
     "about.h2":"Bend koji je nastao iz jednog poglavlja",
     "about.p1":"<strong>Isaiah 35</strong> okupio se 2022., ali počelo je ranije - za vrijeme izolacije Mate Skračić i Jakov Šeneta spojili su snage i napisali <em>Budite jaki<\/em>, na riječi 35. poglavlja Knjige proroka Izaije. To je prva pjesma koju su napisali članovi benda i pjesma oko koje se bend formirao. Po njoj smo uzeli i ime - u nadi da njezina poruka postane naš identitet.",
     "about.p2":"Slavimo jednoga Boga Oca, povezujemo kršćanske glazbenike i širimo Radosnu vijest. Većina nas je iz Šibenika i okolice, ali namjera je od početka bila okupiti glazbenike istih poriva iz cijele Hrvatske i šire - i tako kroz pjesme graditi snažnu mrežu Kraljevstva na ovim prostorima.",
-    "about.p3":"Vjerujemo da nam je Isus ostavio baštinu u kojoj slijepi vide, hromi hodaju, bolesni ozdravljaju i sužnji izlaze na slobodu. Sviramo u župama, na trgovima i na festivalima - isti set jednako dobro leži pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.",
+    "about.p3":"Vjerujemo da nam je Isus ostavio baštinu u kojoj slijepi vide, hromi hodaju, bolesni ozdravljaju i sužnji izlaze na slobodu. Sviramo u crkvama, na trgovima i na festivalima - isti set jednako dobro leži pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.",
     "about.pil1.h":"Slavljenje","about.pil1.p":"Glazba je prvo molitva, a onda nastup. Tako i pišemo.",
     "about.pil2.h":"Zajedništvo","about.pil2.p":"Otvoreni smo za suradnju s glazbenicima iz cijele Hrvatske i regije.",
     "about.rosterH":"Postava","music.own":"autorska","music.playing":"svira","about.pil3.h":"Radosna vijest","about.pil3.p":"Pjesme na hrvatskom, jasne i razumljive, za svakoga u publici.",
+    "lb.note":"Fotografije © Isaiah 35 · sva prava pridržana",
     "music.eyebrow":"02 - Glazba","music.h2":"Pusti i ostani malo",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videi i live snimke","music.spSub":"Singlovi i playliste","music.igSub":"Najave i backstage",
     "live.eyebrow":"03 - Nastupi","live.h2":"Gdje smo bili, gdje idemo",
     "live.pastH":"Bili smo","live.g1n":"· Đardin je IN · 21:00","live.now":"danas",
-    "live.g2":"Župe, trgovi i festivali po Šibensko-kninskoj županiji",
+    "live.g2":"Trgovi, crkve i festivali po Šibensko-kninskoj županiji",
     "live.ctaTxt":"Organiziraš događaj?","live.ctaLink":"Provjeri slobodne datume →",
     "contact.eyebrow":"04 - Kontakt","contact.h2":"Javi se. Odgovaramo brzo.",
     "contact.lede":"Za svirke, suradnje, snimanja ili samo da se pozdravimo - pošalji par rečenica o događaju, datumu i mjestu.",
@@ -100,16 +101,17 @@ const T = {
     "about.h2":"A band that grew out of one chapter",
     "about.p1":"<strong>Isaiah 35</strong> came together in 2022, but it started earlier - during lockdown Mate Skračić and Jakov Šeneta combined their talents and wrote <em>Budite jaki<\/em> (Be strong), on the words of the 35th chapter of the Book of Isaiah. It is the first song written by members of the band, and the song the band formed around. We took our name from it, hoping its message would become our identity.",
     "about.p2":"We celebrate the one God the Father, connect Christian musicians and spread the Good News. Most of us are from Šibenik and the surrounding area, but the intention from day one was to gather musicians of the same motives from all over Croatia and beyond - building a strong network of the Kingdom through songs in this region.",
-    "about.p3":"We believe Jesus left us a legacy where the blind see, the lame walk, the sick are healed and the captives are set free. We play in parishes, on town squares and at festivals - the same set works in front of two hundred people on a summer stage and twenty in a church.",
+    "about.p3":"We believe Jesus left us a legacy where the blind see, the lame walk, the sick are healed and the captives are set free. We play in churches, on town squares and at festivals - the same set works in front of two hundred people on a summer stage and twenty in a church.",
     "about.pil1.h":"Worship","about.pil1.p":"The music is prayer first, a performance second. We write it that way.",
     "about.pil2.h":"Community","about.pil2.p":"Open to working with musicians from across Croatia and the wider region.",
     "about.rosterH":"Line-up","music.own":"original","music.playing":"now playing","about.pil3.h":"Good News","about.pil3.p":"Songs in Croatian - plain and clear, for everyone in the room.",
+    "lb.note":"Photos © Isaiah 35 · all rights reserved",
     "music.eyebrow":"02 - Music","music.h2":"Press play and stay a while",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videos and live sets","music.spSub":"Singles and playlists","music.igSub":"Announcements and backstage",
     "live.eyebrow":"03 - Live","live.h2":"Where we have played, where we are going",
     "live.pastH":"Played","live.g1n":"· Đardin je IN · 21:00","live.now":"today",
-    "live.g2":"Parishes, town squares and festivals across Šibenik-Knin County",
+    "live.g2":"Town squares, churches and festivals across Šibenik-Knin County",
     "live.ctaTxt":"Running an event?","live.ctaLink":"Check open dates →",
     "contact.eyebrow":"04 - Contact","contact.h2":"Get in touch. We reply fast.",
     "contact.lede":"For shows, collaborations, recordings or just to say hello - send a few lines about the event, the date and the place.",
@@ -354,8 +356,80 @@ function initPlaceholders(){
   });
 }
 
+
+/* ================= lightbox ================= */
+function initLightbox(){
+  const gal=$("#gal"), lb=$("#lb"), box=$("#lbImg"), cap=$("#lbCap");
+  if(!gal||!lb||!box) return;
+  const imgs=$$("img",gal);
+  if(!imgs.length) return;
+  let idx=0, lastFocus=null;
+
+  const srcOf=el=>el.dataset.full||el.currentSrc||el.src;
+
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    const el=imgs[idx];
+    box.style.backgroundImage='url("'+srcOf(el)+'")';
+    cap.textContent=el.alt||"";
+    [idx+1,idx-1].forEach(j=>{ const n=imgs[(j+imgs.length)%imgs.length]; new Image().src=srcOf(n); });
+  }
+  function openLb(i){
+    lastFocus=document.activeElement;
+    show(i);
+    lb.hidden=false; lb.setAttribute("aria-hidden","false");
+    document.body.classList.add("lb-open");
+    requestAnimationFrame(()=>lb.classList.add("is-on"));
+    $("#lbX").focus();
+  }
+  function closeLb(){
+    lb.classList.remove("is-on"); lb.setAttribute("aria-hidden","true");
+    document.body.classList.remove("lb-open");
+    setTimeout(()=>{ lb.hidden=true; box.style.backgroundImage=""; },300);
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+
+  $$(".gal__i",gal).forEach((fig,i)=>{
+    fig.addEventListener("click",()=>openLb(i));
+    fig.setAttribute("tabindex","0");
+    fig.setAttribute("role","button");
+    fig.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLb(i); }
+    });
+  });
+
+  $("#lbX").addEventListener("click",closeLb);
+  $("#lbP").addEventListener("click",e=>{e.stopPropagation();show(idx-1)});
+  $("#lbN").addEventListener("click",e=>{e.stopPropagation();show(idx+1)});
+  lb.addEventListener("click",e=>{ if(!e.target.closest(".lb__x,.lb__nav")) closeLb(); });
+  document.addEventListener("keydown",e=>{
+    if(lb.hidden) return;
+    if(e.key==="Escape") closeLb();
+    else if(e.key==="ArrowRight") show(idx+1);
+    else if(e.key==="ArrowLeft")  show(idx-1);
+  });
+
+  let x0=null;
+  lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",e=>{
+    if(x0===null) return;
+    const dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) show(idx+(dx<0?1:-1));
+  },{passive:true});
+}
+
+/* ================= zastita slika =================
+   Preglednik ne moze stvarno sprijeciti spremanje slike: tko otvori alate za
+   razvojne programere ili napravi snimku zaslona, doci ce do nje. Ovo mice
+   ocite nacine: desni klik, povlacenje i dugi pritisak na mobitelu. */
+function initImgGuard(){
+  const inGuard=t=>t&&t.closest&&t.closest("#gal,#lb,.hero,.foot__logo,.brand,.player");
+  document.addEventListener("contextmenu",e=>{ if(inGuard(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart",e=>{ if(e.target.tagName==="IMG") e.preventDefault(); });
+}
+
 /* ================= go ================= */
 document.addEventListener("DOMContentLoaded",()=>{
   $("#yr").textContent=new Date().getFullYear();
-  initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initReveal();
+  initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
 });

@@ -398,3 +398,64 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .brand__logo{height:25px}
   .foot__logo{height:120px}
 }
+
+/* ===== zastita slika (koliko je u pregledniku moguce) ===== */
+.gal__i img,.lb__img{
+  -webkit-user-drag:none;user-drag:none;
+  -webkit-touch-callout:none;
+  user-select:none;-webkit-user-select:none;
+  pointer-events:none;
+}
+.gal__i{cursor:zoom-in}
+
+/* ===== lightbox ===== */
+.lb{
+  position:fixed;inset:0;z-index:300;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(6,9,13,.93);backdrop-filter:blur(10px) saturate(1.1);
+  opacity:0;transition:opacity .3s var(--ease);
+  padding:clamp(16px,4vw,54px);
+}
+.lb[hidden]{display:none}
+.lb.is-on{opacity:1}
+.lb__stage{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb__img{
+  width:100%;height:100%;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  border-radius:var(--r);
+  transform:scale(.97);opacity:0;
+  transition:transform .4s var(--ease),opacity .3s var(--ease);
+}
+.lb.is-on .lb__img{transform:none;opacity:1}
+.lb__shield{position:absolute;inset:0;background:transparent}
+.lb__cap{
+  position:absolute;left:0;right:0;bottom:clamp(40px,7vh,70px);
+  margin:0;text-align:center;font-size:13px;letter-spacing:.04em;
+  color:var(--bone-dim);pointer-events:none;padding:0 20px;
+}
+.lb__note{
+  position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(244,239,230,.26);pointer-events:none;
+}
+.lb__x,.lb__nav{
+  position:absolute;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:999px;
+  background:rgba(10,14,20,.6);color:var(--bone);
+  transition:background .2s,border-color .2s,transform .2s var(--ease);
+}
+.lb__x{top:14px;right:14px;width:44px;height:44px;font-size:26px;line-height:1}
+.lb__nav{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:30px;line-height:1}
+.lb__nav--p{left:10px}
+.lb__nav--n{right:10px}
+.lb__x:hover,.lb__nav:hover{background:var(--gold);color:var(--ink);border-color:transparent}
+.lb__nav--p:hover{transform:translateY(-50%) translateX(-2px)}
+.lb__nav--n:hover{transform:translateY(-50%) translateX(2px)}
+body.lb-open{overflow:hidden}
+@media (max-width:520px){
+  .lb__nav{width:40px;height:40px;font-size:24px}
+  .lb__cap{bottom:56px;font-size:12px}
+}
