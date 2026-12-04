@@ -1,4 +1,4 @@
-# Isaiah 35 — službena web stranica
+# Isaiah 35 - službena web stranica
 
 Jednostranična statična stranica kršćanskog **worship collectivea Isaiah 35** iz Šibenika.
 Hrvatski + engleski, bez builda, bez frameworka. Hosta se na GitHub Pages.
@@ -11,7 +11,7 @@ Hrvatski + engleski, bez builda, bez frameworka. Hosta se na GitHub Pages.
 
 Gotovo sve je u [`js/main.js`](js/main.js), u prva tri bloka na vrhu datoteke.
 
-### 1. Linkovi i kontakt — `CFG`
+### 1. Linkovi i kontakt - `CFG`
 
 ```js
 const CFG = {
@@ -24,9 +24,9 @@ const CFG = {
 };
 ```
 Prazan link = kartica se sama ugasi, red u kontaktu nestane. Ništa se ne lomi.
-Spotify embed se gradi automatski iz `CFG.spotify` — radi i za album i za playlistu.
+Spotify embed se gradi automatski iz `CFG.spotify` - radi i za album i za playlistu.
 
-### 2. Pjesme — `SONGS`
+### 2. Pjesme - `SONGS`
 
 Poredane od najnovije. `own: true` dodaje zlatnu oznaku **AUTORSKA / ORIGINAL**.
 
@@ -34,15 +34,15 @@ Poredane od najnovije. `own: true` dodaje zlatnu oznaku **AUTORSKA / ORIGINAL**.
 { id:"YOUTUBE_ID", t:"NASLOV", len:"4:12", yr:"2026", own:true,
   hr:"glazba i tekst: ...", en:"music & lyrics: ..." }
 ```
-Za obrade izostavi `own` i napiši `hr:"obrada: Original — Autor"`.
+Za obrade izostavi `own` i napiši `hr:"obrada: Original - Autor"`.
 
-### 3. Postava — `MEMBERS`
+### 3. Postava - `MEMBERS`
 
 ```js
 { n:"Ime Prezime", hr:"uloga", en:"role" }
 ```
 
-### 3b. Nastupi — `GIGS`
+### 3b. Nastupi - `GIGS`
 
 ```js
 const GIGS = [
@@ -56,7 +56,7 @@ tražilice** (`MusicEvent` u JSON-LD-u), pa se ne mogu razići. `t`, `place` i
 `en` smiju izostati. Datum ide u obliku `YYYY-MM-DD`, a ljetno računanje vremena
 se postavlja samo.
 
-### 4. Tekstovi (HR / EN) — `T`
+### 4. Tekstovi (HR / EN) - `T`
 
 Svaki ključ postoji dvaput, pod `hr` i pod `en`. U HTML-u se veže preko `data-i18n="kljuc"`.
 `doc.title` i `doc.desc` mijenjaju i naslov taba i meta description pri promjeni jezika.
@@ -64,7 +64,7 @@ Svaki ključ postoji dvaput, pod `hr` i pod `en`. U HTML-u se veže preko `data-
 ### 5. Slike
 
 `assets/img/`. Galerija koristi `band-1.jpg` (veliki kadar) do `band-5.jpg`.
-Zamijeni ih fotkama — isti naziv, isti folder, gotovo. Široke ~1400 px, JPG, do ~300 KB.
+Zamijeni ih fotkama - isti naziv, isti folder, gotovo. Široke ~1400 px, JPG, do ~300 KB.
 `og.jpg` (1200×675) je slika koja se vidi kad se link dijeli na društvenim mrežama.
 
 ### 5b. Galerija i lightbox
@@ -84,16 +84,16 @@ zaslona, doci ce do fotografije. Jedino sto stvarno stiti je vodeni zig utisnut 
 
 ### 6. Hero video
 
-`assets/video/hero.mp4` + `hero.webm` — 18,7 s, bez zvuka, montaža od 11 kadrova:
+`assets/video/hero.mp4` + `hero.webm` - 18,7 s, bez zvuka, montaža od 11 kadrova:
 devet iz spota *HVALA TI* (2025.) i dva iz *ŠAPAT* (2022.), po otprilike 2 sekunde po članu
 dok svira ili pjeva, zadnji kadar je cijeli bend. Kadrovi iz *ŠAPAT* su utopljeni
 (manje plavog, više crvenog) da sjednu uz crveni studio iz *HVALA TI*.
 Prijelazi su kratke blende, a redoslijed kadrova složen je tako da lice sljedećeg kadra počinje
-blizu mjesta gdje je oko stalo u prethodnom — zato rezovi ne „bodu“. Počinje i završava zatamnjeno,
+blizu mjesta gdje je oko stalo u prethodnom - zato rezovi ne „bodu“. Počinje i završava zatamnjeno,
 pa se vrti u krug bez vidljivog skoka.
 
 Isključuje se sam na Data Saveru; tada ostaje `assets/img/hero-poster.jpg`.
-Namjerno se **ne** isključuje na `prefers-reduced-motion` — na Windowsima je ta postavka vezana
+Namjerno se **ne** isključuje na `prefers-reduced-motion` - na Windowsima je ta postavka vezana
 uz animacije sustava, pa bi hero nestao većini desktop korisnika. Povratak: vrati provjeru
 u `initHeroVideo()` u `js/main.js`.
 
@@ -127,7 +127,7 @@ JSON-LD, `sitemap.xml` i `robots.txt`. Nakon toga:
 2. `git add -A`, `git commit`, `git push`
 
 Pravilo za noindex se tada vise ne poklapa s adresom i prestaje vrijediti samo od
-sebe — nista ne treba rucno micati.
+sebe - nista ne treba rucno micati.
 
 ### Cache
 
@@ -139,11 +139,11 @@ video jedan dan uz `stale-while-revalidate`. Kad zamijenis sliku ili video, podi
 
 ## Porijeklo materijala
 
-- **Logo** — `assets/img/wordmark.png` je natpis „Isaiah35" izvučen iz thumbnaila spota
+- **Logo** - `assets/img/wordmark.png` je natpis „Isaiah35" izvučen iz thumbnaila spota
   *HVALA TI* (bijeli tekst s prozirnom pozadinom); koristi se u headeru.
   `assets/img/logo-light.png` je profilna ikona benda s društvenih mreža, prebačena na
   prozirnu pozadinu i prebojana za tamnu podlogu; koristi se u footeru i kao favicon.
-  Ako bend pošalje originalne datoteke (SVG ili PNG s alfom), zamijeni ta dva fajla —
+  Ako bend pošalje originalne datoteke (SVG ili PNG s alfom), zamijeni ta dva fajla -
   ostalo ne treba dirati.
 - **Hero video i fotografije u galeriji** izrezani su iz službenog spota *HVALA TI* (2025.).
 - **Autorska prava:** pjesme označene s AUTORSKA su djela članova benda; ostale su obrade
