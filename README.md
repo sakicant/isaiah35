@@ -94,7 +94,32 @@ pa otvori http://localhost:8080
 
 ## Objava
 
-Push na `main` → GitHub Pages objavi za ~1 minutu.
+Push na `main` → Vercel objavi za pola minute na **https://isaiah35.vercel.app**.
+
+Ta adresa je **preview za pregled i revizije**, ne konacna stranica. `vercel.json`
+salje `X-Robots-Tag: noindex` za svaki zahtjev na `*.vercel.app`, pa je trazilice
+ne indeksiraju i preview se ne natjece s buducom pravom domenom.
+
+### Kad kupimo domenu
+
+```powershell
+.\tools\postavi-domenu.ps1 isaiah35.hr
+```
+
+Skripta mijenja adresu na svim mjestima odjednom: canonical, hreflang, `og:url`,
+JSON-LD, `sitemap.xml` i `robots.txt`. Nakon toga:
+
+1. u Vercelu dodaj domenu (Settings → Domains) i namjesti DNS kako ti Vercel kaze
+2. `git add -A`, `git commit`, `git push`
+
+Pravilo za noindex se tada vise ne poklapa s adresom i prestaje vrijediti samo od
+sebe — nista ne treba rucno micati.
+
+### Cache
+
+`vercel.json` drzi HTML na `must-revalidate` pa se revizije vide odmah, a slike i
+video jedan dan uz `stale-while-revalidate`. Kad zamijenis sliku ili video, podigni
+`?v=` broj u `index.html` odnosno u `initHeroVideo()` da nitko ne gleda staru verziju.
 
 ---
 
