@@ -7,7 +7,10 @@ const CFG = {
   spotify:   "https://open.spotify.com/artist/2w8mKqBdzveJeXG5ONq4vE",
   instagram: "https://www.instagram.com/isaiah35music/",
   email:     "isaiah35music@gmail.com",
-  phone:     "",                                                     // TODO: +385...
+  phones: [                                           // kontakt osobe, redom kako se prikazuju
+    { n:"Mate",   p:"+385 95 1999 798" },
+    { n:"Srđana", p:"+385 98 814 201" }
+  ],
   heroVideo: "assets/video/hero",
   featured:  "QsXkohOEkKs"
 };
@@ -158,9 +161,10 @@ function initLang(){
 
 /* ================= links ================= */
 const SOCIAL_SVG={
-  youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.9 4.1 12 4.1 12 4.1s-4.9 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S2.2 8.8 2.2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.8.2 6.6.2 6.6.2s4.9 0 6.7-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3zM9.9 14.2V8.6l5.4 2.8-5.4 2.8z" fill="currentColor"/></svg>',
-  spotify:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.78.78 0 0 1-1.07.26c-2.93-1.79-6.62-2.2-10.98-1.2a.78.78 0 1 1-.35-1.52c4.76-1.09 8.84-.62 12.13 1.39.37.22.49.7.27 1.07zm1.23-2.74a.97.97 0 0 1-1.34.32c-3.35-2.06-8.46-2.66-12.42-1.45a.97.97 0 1 1-.57-1.86c4.52-1.37 10.15-.7 14 1.66.46.28.6.88.33 1.33z" fill="currentColor"/></svg>',
-  instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .5 1.4.95.45.4.73.8.95 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.5 1-.95 1.4-.4.45-.8.73-1.4.95-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.5-1.4-.95-.45-.4-.73-.8-.95-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.5-1 .95-1.4.4-.45.8-.73 1.4-.95.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 4.86a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28zm6.3-2.03a1.16 1.16 0 1 1-2.32 0 1.16 1.16 0 0 1 2.32 0z" fill="currentColor"/></svg>'
+  // sluzbeni brand glifovi (simple-icons, CC0)
+  youtube:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/></svg>',
+  spotify:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.94.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" fill="currentColor"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="currentColor"/></svg>'
 };
 
 function applyLinks(){
@@ -198,6 +202,25 @@ function applyLinks(){
       box.appendChild(a);
     });
   }
+}
+
+
+/* ================= kontakt telefoni ================= */
+function renderPhones(){
+  const ul=$(".contacts"); if(!ul) return;
+  $$("li[data-phone]",ul).forEach(li=>li.remove());
+  const first=ul.firstElementChild;
+  (CFG.phones||[]).forEach(o=>{
+    if(!o || !o.p) return;
+    const li=document.createElement("li");
+    li.setAttribute("data-phone","");
+    const s=document.createElement("span"); s.textContent=o.n;
+    const a=document.createElement("a");
+    a.href="tel:"+o.p.replace(/\s/g,"");
+    a.textContent=o.p;
+    li.appendChild(s); li.appendChild(a);
+    ul.insertBefore(li, first);
+  });
 }
 
 /* ================= nav ================= */
@@ -431,5 +454,5 @@ function initImgGuard(){
 /* ================= go ================= */
 document.addEventListener("DOMContentLoaded",()=>{
   $("#yr").textContent=new Date().getFullYear();
-  initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
+  renderPhones();initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
 });

@@ -459,3 +459,6 @@ body.lb-open{overflow:hidden}
   .lb__nav{width:40px;height:40px;font-size:24px}
   .lb__cap{bottom:56px;font-size:12px}
 }
+
+/* prazan kontakt redak se stvarno skriva */
+.contacts li[hidden]{display:none}

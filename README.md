@@ -59,7 +59,11 @@ Slike u galeriji su WebP, u dvije verzije po fotografiji:
 `band-N.webp` (ono sto se vidi u mrezi) i `band-N-full.webp` (1800 px, otvara se na klik).
 Da zamijenis fotografiju, prepisi oba fajla i podigni `?v=` broj u `index.html`.
 
-Slike su zasticene koliko preglednik dopusta: desni klik, povlacenje i dugi pritisak
+Na full verzijama je vodeni zig: natpis Isaiah35 dolje desno, 17% sirine, 55% neprozirnosti,
+s mekom sjenom da se drzi i na svijetloj fotografiji. Male slike u mrezi su ciste.
+Zig se dodaje skriptom pri izradi slika, nije CSS - ne da se maknuti iz preglednika.
+
+Slike su uz to zasticene koliko preglednik dopusta: desni klik, povlacenje i dugi pritisak
 su onemoguceni, a velika slika se crta kao CSS pozadina pa nema "Spremi sliku kao".
 **To nije prava zastita** - tko otvori alate za razvojne programere ili napravi snimku
 zaslona, doci ce do fotografije. Jedino sto stvarno stiti je vodeni zig utisnut u sliku.
