@@ -68,6 +68,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu a:hover::after{right:0}
 
 .nav__right{display:flex;align-items:center;gap:14px}
+
+/* desktop: jezik stoji ispred glavnog izbornika.
+   nav__right se rastapa (display:contents) pa .lang i .burger postaju
+   izravna djeca .nav__in i mogu se poredati preko order. */
+@media (min-width:761px){
+  .nav__right{display:contents}
+  .brand{order:1}
+  .lang{order:2;margin-left:auto;margin-right:8px}
+  .menu{order:3;margin-left:0}
+}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{padding:6px 13px;font-size:12px;font-weight:600;letter-spacing:.07em;color:var(--bone-faint);transition:.2s}
 .lang button.is-on{background:var(--gold);color:var(--ink)}
