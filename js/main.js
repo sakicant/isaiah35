@@ -294,7 +294,9 @@ function renderSpotify(){
 /* ================= hero video ================= */
 function initHeroVideo(){
   const bg=$(".hero__bg");if(!bg||!CFG.heroVideo)return;
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  // Namjerno NE gasimo video na prefers-reduced-motion: na Windowsima je ta
+  // postavka vezana uz animacije sustava, pa bi hero nestao vecini desktop korisnika.
+  // Video je bez zvuka, spor i dekorativan. Za povrat: vrati provjeru ispod.
   if(navigator.connection?.saveData)return;
 
   const v=document.createElement("video");

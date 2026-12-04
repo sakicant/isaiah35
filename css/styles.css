@@ -57,10 +57,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-bottom-color:var(--line);
 }
 .nav__in{display:flex;align-items:center;gap:20px;height:74px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--bone);flex:0 0 auto}
-.brand__mark{width:32px;height:27px;color:var(--gold);flex:0 0 auto;transition:opacity .25s,transform .35s var(--ease)}
-.brand:hover .brand__mark{opacity:.85;transform:translateY(-1px)}
-.brand__txt{font-family:var(--ff-d);font-weight:600;font-size:21px;letter-spacing:.01em}
+.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand__logo{height:30px;width:auto;opacity:1;transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.brand:hover .brand__logo{opacity:.82;transform:translateY(-1px)}
 
 .menu{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
 .menu a{color:var(--bone-dim);position:relative;padding:4px 0;transition:color .2s}
@@ -387,8 +386,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track__len i{font-style:normal;color:rgba(244,239,230,.3);font-size:12px}
 
 /* ===== footer logo ===== */
-.foot__logo{height:112px;width:auto;opacity:.62;margin:0 0 30px}
+.foot__logo{height:132px;width:auto;opacity:.78;margin:0 0 30px}
 @media (max-width:760px){
-  .brand__logo{height:40px}
-  .foot__logo{height:74px}
+  .brand__logo{height:25px}
+  .foot__logo{height:98px}
 }
