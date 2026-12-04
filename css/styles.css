@@ -392,8 +392,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track__len i{font-style:normal;color:rgba(244,239,230,.3);font-size:12px}
 
 /* ===== footer logo ===== */
-.foot__logo{height:132px;width:auto;opacity:.78;margin:0 0 30px}
+.foot__logo{height:160px;width:auto;opacity:.92;margin:0 0 30px}
 @media (max-width:760px){
   .brand__logo{height:25px}
-  .foot__logo{height:98px}
+  .foot__logo{height:120px}
 }
