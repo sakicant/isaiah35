@@ -23,8 +23,8 @@ const CFG = {
     { n:"Mate",   p:"+385 95 1999 798" },
     { n:"Srdana", p:"+385 98 814 201" }
   ],
-  studio:    "Antonio Digital Footprint",     // potpis izrade u podnozju
-  studioUrl: "",                              // adresa studija; prazno = samo tekst
+  studio:    "Antonio Digital",               // potpis izrade u podnozju
+  studioUrl: "https://antoniodigital.com",    // prazno = samo tekst, bez linka
   heroVideo: "assets/video/hero",
   featured:  "QsXkohOEkKs"                    // video koji svira na vrhu sekcije Glazba
 };

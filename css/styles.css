@@ -285,10 +285,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media (max-width:520px){
   .foot__top{grid-template-columns:1fr;gap:30px;margin-bottom:34px}
-  .foot__row{justify-content:flex-start;gap:8px 18px}
 }
 .foot__verse{font-family:var(--ff-d);font-style:italic;font-size:clamp(1rem,2.1vw,1.32rem);color:var(--bone-dim);margin:0;max-width:34ch}
-.foot__row{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13.5px;color:var(--bone-faint);padding-top:22px;border-top:1px solid var(--line)}
+.foot__row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px;font-size:13.5px;color:var(--bone-faint);padding-top:22px;border-top:1px solid var(--line)}
+.foot__copy{justify-self:start}
+.foot__up{justify-self:center;white-space:nowrap}
+.foot__by{justify-self:end;text-align:right}
 .foot__row a:hover{color:var(--gold)}
 
 /* ===== REVEAL ===== */
@@ -491,3 +493,10 @@ body.lb-open{overflow:hidden}
 
 .gigs__note{display:flex;gap:18px;align-items:baseline;margin:0 0 28px;padding:0 0 18px;border-bottom:1px solid var(--line);font-family:var(--ff-d);font-size:1.05rem;color:var(--bone-dim)}
 @media (max-width:520px){.gigs__note{flex-direction:column;gap:4px}}
+
+/* mobilni donji red podnozja: sve ide jedno ispod drugog, lijevo poravnato.
+   Mora stajati iza osnovnog pravila da ga nadjaca. */
+@media (max-width:620px){
+  .foot__row{grid-template-columns:1fr;justify-items:start;gap:10px}
+  .foot__copy,.foot__up,.foot__by{justify-self:start;text-align:left}
+}

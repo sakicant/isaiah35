@@ -11,8 +11,8 @@ const CFG = {
     { n:"Mate",   p:"+385 95 1999 798" },
     { n:"Srđana", p:"+385 98 814 201" }
   ],
-  studio:    "Antonio Digital Footprint",             // potpis izrade u podnozju
-  studioUrl: "",                                      // adresa studija; prazno = samo tekst, bez linka
+  studio:    "Antonio Digital",                       // potpis izrade u podnozju
+  studioUrl: "https://antoniodigital.com",            // prazno = samo tekst, bez linka
   heroVideo: "assets/video/hero",
   featured:  "QsXkohOEkKs"
 };
@@ -99,7 +99,7 @@ const T = {
     "form.msg":"Poruka","form.send":"Pošalji upit",
     "form.note":"Otvara tvoj mail program s ispunjenom porukom.",
     "foot.verse":"„I bit će tamo staza, put, i zvat će se Sveti put.” - Iz 35,8",
-    "foot.navH":"Stranica","foot.listenH":"Slušaj i prati","foot.by":"Izrada","foot.top":"Na vrh ↑"
+    "foot.navH":"Stranica","foot.listenH":"Slušaj i prati","foot.by":"Web izradio:","foot.top":"Na vrh ↑"
   },
   en: {
     "doc.title":"Isaiah 35 - worship collective from Šibenik, Croatia",
@@ -134,7 +134,7 @@ const T = {
     "form.msg":"Message","form.send":"Send enquiry",
     "form.note":"Opens your mail app with the message filled in.",
     "foot.verse":"“And a highway shall be there, and it shall be called the Way of Holiness.” - Isaiah 35:8",
-    "foot.navH":"Pages","foot.listenH":"Listen and follow","foot.by":"Built by","foot.top":"Back to top ↑"
+    "foot.navH":"Pages","foot.listenH":"Listen and follow","foot.by":"Website by","foot.top":"Back to top ↑"
   }
 };
 
@@ -419,8 +419,8 @@ function renderMadeBy(){
   const box=$("#madeBy"); if(!box) return;
   const ime=CFG.studio||""; if(!ime){ box.textContent=""; return; }
   const lang=document.documentElement.lang==="en"?"en":"hr";
-  const rijec=(T[lang]&&T[lang]["foot.by"])||"Izrada";
-  box.textContent=rijec+": ";
+  const rijec=(T[lang]&&T[lang]["foot.by"])||"Web izradio:";
+  box.textContent=rijec+" ";
   if(CFG.studioUrl){
     const a=document.createElement("a");
     a.href=CFG.studioUrl; a.target="_blank"; a.rel="noopener";
