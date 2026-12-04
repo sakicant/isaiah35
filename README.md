@@ -55,8 +55,10 @@ Zamijeni ih fotkama — isti naziv, isti folder, gotovo. Široke ~1400 px, JPG, 
 
 ### 6. Hero video
 
-`assets/video/hero.mp4` + `hero.webm` — 15,5 s, bez zvuka, montaža od 9 kadrova iz spota
-*HVALA TI* (2025.): po otprilike 2 sekunde po članu dok svira ili pjeva, zadnji kadar je cijeli bend.
+`assets/video/hero.mp4` + `hero.webm` — 18,7 s, bez zvuka, montaža od 11 kadrova:
+devet iz spota *HVALA TI* (2025.) i dva iz *ŠAPAT* (2022.), po otprilike 2 sekunde po članu
+dok svira ili pjeva, zadnji kadar je cijeli bend. Kadrovi iz *ŠAPAT* su utopljeni
+(manje plavog, više crvenog) da sjednu uz crveni studio iz *HVALA TI*.
 Prijelazi su kratke blende, a redoslijed kadrova složen je tako da lice sljedećeg kadra počinje
 blizu mjesta gdje je oko stalo u prethodnom — zato rezovi ne „bodu“. Počinje i završava zatamnjeno,
 pa se vrti u krug bez vidljivog skoka.

@@ -289,12 +289,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media (max-width:760px){
   /* tri stupca: jezik lijevo, logo u sredini, hamburger desno */
-  .nav__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+  .nav__in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
   .nav__right{display:contents}
   .lang{order:1;justify-self:start}
   .lang button{padding:5px 10px;font-size:11px}
   .brand{order:2;justify-self:center}
-  .burger{order:3;justify-self:end;display:block}
+  .burger{order:3;justify-self:end;display:block;width:44px}
+  .burger span{left:7px;right:7px}
   .menu{
     position:fixed;inset:74px 0 auto 0;
     flex-direction:column;gap:0;margin:0;

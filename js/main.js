@@ -1,5 +1,5 @@
 /* =========================================================
-   Isaiah 35 — site logic
+   Isaiah 35 - site logic
    >>> SVE LINKOVE MIJENJAŠ SAMO OVDJE <<<
    ========================================================= */
 const CFG = {
@@ -12,29 +12,29 @@ const CFG = {
   featured:  "QsXkohOEkKs"
 };
 
-/* Pjesme — newest first. own:true = autorska pjesma benda */
+/* Pjesme - newest first. own:true = autorska pjesma benda */
 const SONGS = [
   { id:"QsXkohOEkKs", t:"HVALA TI",                 len:"3:12", yr:"2025", own:true,
     hr:"glazba i tekst: Josip Batinica", en:"music & lyrics: Josip Batinica" },
   { id:"IogFZvH5sGI", t:"BUDITE JAKI",              len:"3:47", yr:"2025", own:true,
-    hr:"Mate Skračić / Jakov Šeneta · tekst po Iz 35,1–6",
-    en:"Mate Skračić / Jakov Šeneta · lyrics from Isaiah 35:1–6" },
+    hr:"Mate Skračić / Jakov Šeneta · tekst po Iz 35,1-6",
+    en:"Mate Skračić / Jakov Šeneta · lyrics from Isaiah 35:1-6" },
   { id:"KzQy8VaEhEc", t:"KAD KAŽEŠ: DA!",           len:"4:30", yr:"2024", own:true, feat:"ft. Andrej Grozdanov",
     hr:"glazba i tekst: Mateja Šeneta Skračić", en:"music & lyrics: Mateja Šeneta Skračić" },
   { id:"4t1eEM37MgA", t:"IMELA (Hvala)",            len:"5:58", yr:"2024",
-    hr:"obrada: Thank You — Nathaniel Bassey ft. Enitan Adaba",
-    en:"cover of: Thank You — Nathaniel Bassey ft. Enitan Adaba" },
+    hr:"obrada: Thank You - Nathaniel Bassey ft. Enitan Adaba",
+    en:"cover of: Thank You - Nathaniel Bassey ft. Enitan Adaba" },
   { id:"EYmLB_O4GPY", t:"BLAGOSLOV",                len:"5:47", yr:"2022", feat:"ft. Andrej Grozdanov",
-    hr:"obrada: The Blessing — Elevation Worship / Kari Jobe",
-    en:"cover of: The Blessing — Elevation Worship / Kari Jobe" },
+    hr:"obrada: The Blessing - Elevation Worship / Kari Jobe",
+    en:"cover of: The Blessing - Elevation Worship / Kari Jobe" },
   { id:"JQZpy_VKs8s", t:"ŠAPAT",                    len:"5:35", yr:"2022",
-    hr:"obrada: Whisper — Jason Upton", en:"cover of: Whisper — Jason Upton" },
+    hr:"obrada: Whisper - Jason Upton", en:"cover of: Whisper - Jason Upton" },
   { id:"ncLOHtwb-kg", t:"POBJEDNIK JE ISUS KRIST",  len:"5:15", yr:"2022",
-    hr:"obrada: Victory Belongs to Jesus — Todd Dulaney",
-    en:"cover of: Victory Belongs to Jesus — Todd Dulaney" },
+    hr:"obrada: Victory Belongs to Jesus - Todd Dulaney",
+    en:"cover of: Victory Belongs to Jesus - Todd Dulaney" },
   { id:"yyCjM1akmzc", t:"PREDAJEM TUGU",            len:"7:07", yr:"2022", feat:"w/ Andrea Gelemanović",
-    hr:"obrada: Trading My Sorrows — Darrell Evans",
-    en:"cover of: Trading My Sorrows — Darrell Evans" }
+    hr:"obrada: Trading My Sorrows - Darrell Evans",
+    en:"cover of: Trading My Sorrows - Darrell Evans" }
 ];
 
 const MEMBERS = [
@@ -53,71 +53,71 @@ const MEMBERS = [
 /* ================= i18n ================= */
 const T = {
   hr: {
-    "doc.title":"Isaiah 35 — worship collective iz Šibenika",
-    "doc.desc":"Isaiah 35 je kršćanski worship collective iz Šibenika, okupljen 2022. oko pjesme Budite jaki (Iz 35,1–6). Poslušaj pjesme, pogledaj nastupe i pozovi nas na svirku.",
+    "doc.title":"Isaiah 35 - worship collective iz Šibenika",
+    "doc.desc":"Isaiah 35 je kršćanski worship collective iz Šibenika, okupljen 2022. oko pjesme Budite jaki (Iz 35,1-6). Poslušaj pjesme, pogledaj nastupe i pozovi nas na svirku.",
     "skip":"Preskoči na sadržaj",
     "nav.about":"O nama","nav.music":"Glazba","nav.live":"Nastupi","nav.contact":"Kontakt",
     "hero.kicker":"Worship collective · Šibenik · od 2022.",
     "hero.l1":"Pustinja će","hero.l2":"procvjetati",
-    "hero.verse":"„Nek' se uzraduje pustinja, zemlja sasušena.” <span>— Iz 35,1</span>",
+    "hero.verse":"„Nek' se uzraduje pustinja, zemlja sasušena.” <span>- Iz 35,1</span>",
     "hero.lede":"Sviramo da bi se Bog slavio, a ljudi ohrabrili. Novi singlovi, nastupi po Dalmaciji i poziv svakome koji traži više.",
     "hero.listen":"Slušaj sada","hero.book":"Pozovi nas na svirku",
-    "about.eyebrow":"01 — O nama",
+    "about.eyebrow":"01 - O nama",
     "about.h2":"Bend koji je nastao iz jednog poglavlja",
-    "about.p1":"<strong>Isaiah 35</strong> okupio se 2022., ali počelo je ranije — za vrijeme izolacije Mate Skračić i Jakov Šeneta spojili su snage i napisali <em>Budite jaki<\/em>, na riječi 35. poglavlja Knjige proroka Izaije. To je prva pjesma koju su napisali članovi benda i pjesma oko koje se bend formirao. Po njoj smo uzeli i ime — u nadi da njezina poruka postane naš identitet.",
-    "about.p2":"Slavimo jednoga Boga Oca, povezujemo kršćanske glazbenike i širimo Radosnu vijest. Većina nas je iz Šibenika i okolice, ali namjera je od početka bila okupiti glazbenike istih poriva iz cijele Hrvatske i šire — i tako kroz pjesme graditi snažnu mrežu Kraljevstva na ovim prostorima.",
-    "about.p3":"Vjerujemo da nam je Isus ostavio baštinu u kojoj slijepi vide, hromi hodaju, bolesni ozdravljaju i sužnji izlaze na slobodu. Sviramo u župama, na trgovima i na festivalima — isti set jednako dobro leži pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.",
+    "about.p1":"<strong>Isaiah 35</strong> okupio se 2022., ali počelo je ranije - za vrijeme izolacije Mate Skračić i Jakov Šeneta spojili su snage i napisali <em>Budite jaki<\/em>, na riječi 35. poglavlja Knjige proroka Izaije. To je prva pjesma koju su napisali članovi benda i pjesma oko koje se bend formirao. Po njoj smo uzeli i ime - u nadi da njezina poruka postane naš identitet.",
+    "about.p2":"Slavimo jednoga Boga Oca, povezujemo kršćanske glazbenike i širimo Radosnu vijest. Većina nas je iz Šibenika i okolice, ali namjera je od početka bila okupiti glazbenike istih poriva iz cijele Hrvatske i šire - i tako kroz pjesme graditi snažnu mrežu Kraljevstva na ovim prostorima.",
+    "about.p3":"Vjerujemo da nam je Isus ostavio baštinu u kojoj slijepi vide, hromi hodaju, bolesni ozdravljaju i sužnji izlaze na slobodu. Sviramo u župama, na trgovima i na festivalima - isti set jednako dobro leži pred dvjesto ljudi na ljetnoj pozornici i pred dvadeset u crkvi.",
     "about.pil1.h":"Slavljenje","about.pil1.p":"Glazba je prvo molitva, a onda nastup. Tako i pišemo.",
     "about.pil2.h":"Zajedništvo","about.pil2.p":"Otvoreni smo za suradnju s glazbenicima iz cijele Hrvatske i regije.",
     "about.rosterH":"Postava","music.own":"autorska","music.playing":"svira","about.pil3.h":"Radosna vijest","about.pil3.p":"Pjesme na hrvatskom, jasne i razumljive, za svakoga u publici.",
-    "music.eyebrow":"02 — Glazba","music.h2":"Pusti i ostani malo",
+    "music.eyebrow":"02 - Glazba","music.h2":"Pusti i ostani malo",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videi i live snimke","music.spSub":"Singlovi i playliste","music.igSub":"Najave i backstage",
-    "live.eyebrow":"03 — Nastupi","live.h2":"Gdje smo bili, gdje idemo",
+    "live.eyebrow":"03 - Nastupi","live.h2":"Gdje smo bili, gdje idemo",
     "live.pastH":"Bili smo","live.g1n":"· Đardin je IN · 21:00","live.now":"danas",
     "live.g2":"Župe, trgovi i festivali po Šibensko-kninskoj županiji",
     "live.ctaTxt":"Organiziraš događaj?","live.ctaLink":"Provjeri slobodne datume →",
-    "contact.eyebrow":"04 — Kontakt","contact.h2":"Javi se. Odgovaramo brzo.",
-    "contact.lede":"Za svirke, suradnje, snimanja ili samo da se pozdravimo — pošalji par rečenica o događaju, datumu i mjestu.",
+    "contact.eyebrow":"04 - Kontakt","contact.h2":"Javi se. Odgovaramo brzo.",
+    "contact.lede":"Za svirke, suradnje, snimanja ili samo da se pozdravimo - pošalji par rečenica o događaju, datumu i mjestu.",
     "contact.email":"E-mail","contact.phone":"Telefon","contact.base":"Baza",
     "form.name":"Ime i prezime","form.from":"Organizator","form.when":"Datum i mjesto",
     "form.msg":"Poruka","form.send":"Pošalji upit",
     "form.note":"Otvara tvoj mail program s ispunjenom porukom.",
-    "foot.verse":"„I bit će tamo staza, put, i zvat će se Sveti put.” — Iz 35,8",
+    "foot.verse":"„I bit će tamo staza, put, i zvat će se Sveti put.” - Iz 35,8",
     "foot.top":"Na vrh ↑"
   },
   en: {
-    "doc.title":"Isaiah 35 — worship collective from Šibenik, Croatia",
-    "doc.desc":"Isaiah 35 is a Christian worship collective from Šibenik, Croatia, formed in 2022 around the song Budite jaki (Isaiah 35:1–6). Listen to the songs, see the shows and book the band.",
+    "doc.title":"Isaiah 35 - worship collective from Šibenik, Croatia",
+    "doc.desc":"Isaiah 35 is a Christian worship collective from Šibenik, Croatia, formed in 2022 around the song Budite jaki (Isaiah 35:1-6). Listen to the songs, see the shows and book the band.",
     "skip":"Skip to content",
     "nav.about":"About","nav.music":"Music","nav.live":"Live","nav.contact":"Contact",
     "hero.kicker":"Worship collective · Šibenik, Croatia · since 2022",
     "hero.l1":"The desert","hero.l2":"will bloom",
-    "hero.verse":"“Let the wilderness and the dry land be glad.” <span>— Isaiah 35:1</span>",
+    "hero.verse":"“Let the wilderness and the dry land be glad.” <span>- Isaiah 35:1</span>",
     "hero.lede":"We play so that God is praised and people walk away encouraged. New singles, shows across Dalmatia, and an open invitation to anyone looking for more.",
     "hero.listen":"Listen now","hero.book":"Book the band",
-    "about.eyebrow":"01 — About",
+    "about.eyebrow":"01 - About",
     "about.h2":"A band that grew out of one chapter",
-    "about.p1":"<strong>Isaiah 35</strong> came together in 2022, but it started earlier — during lockdown Mate Skračić and Jakov Šeneta combined their talents and wrote <em>Budite jaki<\/em> (Be strong), on the words of the 35th chapter of the Book of Isaiah. It is the first song written by members of the band, and the song the band formed around. We took our name from it, hoping its message would become our identity.",
-    "about.p2":"We celebrate the one God the Father, connect Christian musicians and spread the Good News. Most of us are from Šibenik and the surrounding area, but the intention from day one was to gather musicians of the same motives from all over Croatia and beyond — building a strong network of the Kingdom through songs in this region.",
-    "about.p3":"We believe Jesus left us a legacy where the blind see, the lame walk, the sick are healed and the captives are set free. We play in parishes, on town squares and at festivals — the same set works in front of two hundred people on a summer stage and twenty in a church.",
+    "about.p1":"<strong>Isaiah 35</strong> came together in 2022, but it started earlier - during lockdown Mate Skračić and Jakov Šeneta combined their talents and wrote <em>Budite jaki<\/em> (Be strong), on the words of the 35th chapter of the Book of Isaiah. It is the first song written by members of the band, and the song the band formed around. We took our name from it, hoping its message would become our identity.",
+    "about.p2":"We celebrate the one God the Father, connect Christian musicians and spread the Good News. Most of us are from Šibenik and the surrounding area, but the intention from day one was to gather musicians of the same motives from all over Croatia and beyond - building a strong network of the Kingdom through songs in this region.",
+    "about.p3":"We believe Jesus left us a legacy where the blind see, the lame walk, the sick are healed and the captives are set free. We play in parishes, on town squares and at festivals - the same set works in front of two hundred people on a summer stage and twenty in a church.",
     "about.pil1.h":"Worship","about.pil1.p":"The music is prayer first, a performance second. We write it that way.",
     "about.pil2.h":"Community","about.pil2.p":"Open to working with musicians from across Croatia and the wider region.",
-    "about.rosterH":"Line-up","music.own":"original","music.playing":"now playing","about.pil3.h":"Good News","about.pil3.p":"Songs in Croatian — plain and clear, for everyone in the room.",
-    "music.eyebrow":"02 — Music","music.h2":"Press play and stay a while",
+    "about.rosterH":"Line-up","music.own":"original","music.playing":"now playing","about.pil3.h":"Good News","about.pil3.p":"Songs in Croatian - plain and clear, for everyone in the room.",
+    "music.eyebrow":"02 - Music","music.h2":"Press play and stay a while",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videos and live sets","music.spSub":"Singles and playlists","music.igSub":"Announcements and backstage",
-    "live.eyebrow":"03 — Live","live.h2":"Where we have played, where we are going",
+    "live.eyebrow":"03 - Live","live.h2":"Where we have played, where we are going",
     "live.pastH":"Played","live.g1n":"· Đardin je IN · 21:00","live.now":"today",
     "live.g2":"Parishes, town squares and festivals across Šibenik-Knin County",
     "live.ctaTxt":"Running an event?","live.ctaLink":"Check open dates →",
-    "contact.eyebrow":"04 — Contact","contact.h2":"Get in touch. We reply fast.",
-    "contact.lede":"For shows, collaborations, recordings or just to say hello — send a few lines about the event, the date and the place.",
+    "contact.eyebrow":"04 - Contact","contact.h2":"Get in touch. We reply fast.",
+    "contact.lede":"For shows, collaborations, recordings or just to say hello - send a few lines about the event, the date and the place.",
     "contact.email":"E-mail","contact.phone":"Phone","contact.base":"Based in",
     "form.name":"Full name","form.from":"Organiser","form.when":"Date and place",
     "form.msg":"Message","form.send":"Send enquiry",
     "form.note":"Opens your mail app with the message filled in.",
-    "foot.verse":"“And a highway shall be there, and it shall be called the Way of Holiness.” — Isaiah 35:8",
+    "foot.verse":"“And a highway shall be there, and it shall be called the Way of Holiness.” - Isaiah 35:8",
     "foot.top":"Back to top ↑"
   }
 };
@@ -271,7 +271,7 @@ function swapVideo(id){
   box.innerHTML="";
   const i=document.createElement("iframe");
   i.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
-  i.title=`Isaiah 35 — ${song.t}`;
+  i.title=`Isaiah 35 - ${song.t}`;
   i.allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture";
   i.allowFullscreen=true;
   box.appendChild(i);
@@ -303,8 +303,8 @@ function initHeroVideo(){
   v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload="metadata";
   v.setAttribute("aria-hidden","true");
   v.className="hero__video";
-  v.poster="assets/img/hero-poster.jpg?v=2";
-  const q="?v=2";  // podigni broj kad zamijenis hero video, da preglednici ne serviraju stari iz cachea
+  v.poster="assets/img/hero-poster.jpg?v=4";
+  const q="?v=4";  // podigni broj kad zamijenis hero video, da preglednici ne serviraju stari iz cachea
   v.innerHTML=`<source src="${CFG.heroVideo}.webm${q}" type="video/webm"><source src="${CFG.heroVideo}.mp4${q}" type="video/mp4">`;
   v.addEventListener("loadeddata",()=>v.classList.add("is-on"),{once:true});
   v.addEventListener("error",()=>v.remove());
@@ -320,11 +320,11 @@ function initForm(){
     if(!f.reportValidity())return;
     const d=new FormData(f);
     const lang=document.documentElement.lang;
-    const subj=(lang==="hr"?"Upit za svirku — ":"Booking enquiry — ")+(d.get("name")||"");
+    const subj=(lang==="hr"?"Upit za svirku - ":"Booking enquiry - ")+(d.get("name")||"");
     const body=[
       (lang==="hr"?"Ime: ":"Name: ")+(d.get("name")||""),
-      (lang==="hr"?"Organizator: ":"Organiser: ")+(d.get("org")||"—"),
-      (lang==="hr"?"Datum i mjesto: ":"Date and place: ")+(d.get("when")||"—"),
+      (lang==="hr"?"Organizator: ":"Organiser: ")+(d.get("org")||"-"),
+      (lang==="hr"?"Datum i mjesto: ":"Date and place: ")+(d.get("when")||"-"),
       "",
       d.get("msg")||""
     ].join("\n");
