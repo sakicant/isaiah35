@@ -99,7 +99,7 @@ const T = {
     "form.msg":"Poruka","form.send":"Pošalji upit",
     "form.note":"Otvara tvoj mail program s ispunjenom porukom.",
     "foot.verse":"„I bit će tamo staza, put, i zvat će se Sveti put.” - Iz 35,8",
-    "foot.navH":"Stranica","foot.listenH":"Slušaj i prati","foot.by":"Web izradio:","foot.top":"Na vrh ↑"
+    "foot.contactH":"Kontakt","foot.navH":"Stranica","foot.listenH":"Slušaj i prati","foot.by":"Web izradio:","foot.top":"Na vrh ↑"
   },
   en: {
     "doc.title":"Isaiah 35 - worship collective from Šibenik, Croatia",
@@ -134,7 +134,7 @@ const T = {
     "form.msg":"Message","form.send":"Send enquiry",
     "form.note":"Opens your mail app with the message filled in.",
     "foot.verse":"“And a highway shall be there, and it shall be called the Way of Holiness.” - Isaiah 35:8",
-    "foot.navH":"Pages","foot.listenH":"Listen and follow","foot.by":"Website by","foot.top":"Back to top ↑"
+    "foot.contactH":"Contact","foot.navH":"Pages","foot.listenH":"Listen and follow","foot.by":"Website by","foot.top":"Back to top ↑"
   }
 };
 
@@ -239,20 +239,44 @@ function applyLinks(){
 
 /* ================= kontakt telefoni ================= */
 function renderPhones(){
-  const ul=$(".contacts"); if(!ul) return;
-  $$("li[data-phone]",ul).forEach(li=>li.remove());
-  const first=ul.firstElementChild;
-  (CFG.phones||[]).forEach(o=>{
-    if(!o || !o.p) return;
-    const li=document.createElement("li");
-    li.setAttribute("data-phone","");
-    const s=document.createElement("span"); s.textContent=o.n;
-    const a=document.createElement("a");
-    a.href="tel:"+o.p.replace(/\s/g,"");
-    a.textContent=o.p;
-    li.appendChild(s); li.appendChild(a);
-    ul.insertBefore(li, first);
-  });
+  // sekcija Kontakt na stranici
+  const ul=$(".contacts");
+  if(ul){
+    $$("li[data-phone]",ul).forEach(li=>li.remove());
+    const first=ul.firstElementChild;
+    (CFG.phones||[]).forEach(o=>{
+      if(!o || !o.p) return;
+      const li=document.createElement("li");
+      li.setAttribute("data-phone","");
+      const s=document.createElement("span"); s.textContent=o.n;
+      const a=document.createElement("a");
+      a.href="tel:"+o.p.replace(/\s/g,"");
+      a.textContent=o.p;
+      li.appendChild(s); li.appendChild(a);
+      ul.insertBefore(li, first);
+    });
+  }
+
+  // isti podaci u podnozju (vidljivo samo na mobitelu)
+  const fl=$("#footContacts");
+  if(fl){
+    fl.innerHTML="";
+    (CFG.phones||[]).forEach(o=>{
+      if(!o || !o.p) return;
+      const li=document.createElement("li");
+      const a=document.createElement("a");
+      a.href="tel:"+o.p.replace(/\s/g,"");
+      a.textContent=o.n+": "+o.p;
+      li.appendChild(a); fl.appendChild(li);
+    });
+    if(CFG.email){
+      const li=document.createElement("li");
+      const a=document.createElement("a");
+      a.href="mailto:"+CFG.email; a.textContent=CFG.email;
+      a.className="foot__mailLink";
+      li.appendChild(a); fl.appendChild(li);
+    }
+  }
 }
 
 /* ================= nav ================= */
