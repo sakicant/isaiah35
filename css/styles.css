@@ -470,3 +470,6 @@ body.lb-open{overflow:hidden}
 
 /* prazan kontakt redak se stvarno skriva */
 .contacts li[hidden]{display:none}
+
+.gigs__note{display:flex;gap:18px;align-items:baseline;margin:0 0 28px;padding:0 0 18px;border-bottom:1px solid var(--line);font-family:var(--ff-d);font-size:1.05rem;color:var(--bone-dim)}
+@media (max-width:520px){.gigs__note{flex-direction:column;gap:4px}}

@@ -53,6 +53,15 @@ const MEMBERS = [
   { n:"Daniel Althaller",      hr:"udaraljke",                      en:"percussion" }
 ];
 
+/* Nastupi. Najnoviji prvi. Dodaj novi red i to je sve:
+   i lista na stranici i podaci za trazilice (Event) rade se iz ovoga.
+   d = datum YYYY-MM-DD, t = pocetak HH:MM (moze izostati),
+   place = pozornica ili dvorana, city = mjesto, hr/en = naziv dogadaja */
+const GIGS = [
+  { d:"2025-07-15", t:"21:00", place:"Trg kneza Branimira", city:"Vodice",
+    hr:"\u0110ardin je IN", en:"\u0110ardin je IN" }
+];
+
 /* ================= i18n ================= */
 const T = {
   hr: {
@@ -142,6 +151,7 @@ function setLang(lang,push=true){
   if(d["doc.title"]) document.title=d["doc.title"];
   const md=$('meta[name="description"]'); if(md&&d["doc.desc"]) md.setAttribute("content",d["doc.desc"]);
   $$(".lang button").forEach(b=>b.classList.toggle("is-on",b.dataset.lang===lang));
+  if(typeof renderGigs==="function") renderGigs();
   try{localStorage.setItem("i35lang",lang)}catch(e){}
   if(push){
     const u=new URL(location.href);
@@ -181,6 +191,15 @@ function applyLinks(){
       return;
     }
     el.classList.remove("is-off");
+    // ikona kartice dolazi iz SOCIAL_SVG, da glif postoji na jednom mjestu
+    const ico=el.querySelector(".stream__ico");
+    if(ico && SOCIAL_SVG[k]){
+      const tmp=document.createElement("div");
+      tmp.innerHTML=SOCIAL_SVG[k];
+      const svg=tmp.firstElementChild;
+      svg.setAttribute("class","stream__ico");
+      ico.replaceWith(svg);
+    }
     if(el.tagName==="A" && !el.getAttribute("href")?.startsWith("#")){
       el.href=href;
       if(!href.startsWith("mailto:")&&!href.startsWith("tel:")){el.target="_blank";el.rel="noopener"}
@@ -380,6 +399,76 @@ function initPlaceholders(){
 }
 
 
+
+/* ================= nastupi + Event podaci ================= */
+
+/* ljetno racunanje vremena u Hrvatskoj: od zadnje nedjelje u ozujku
+   do zadnje nedjelje u listopadu je +02:00, inace +01:00 */
+function hrOffset(iso){
+  const [y,m,d]=iso.split("-").map(Number);
+  const lastSun=mm=>{const dt=new Date(Date.UTC(y,mm,0));dt.setUTCDate(dt.getUTCDate()-dt.getUTCDay());return dt.getUTCDate();};
+  const ljeto=(m>3&&m<10)||(m===3&&d>=lastSun(3))||(m===10&&d<lastSun(10));
+  return ljeto?"+02:00":"+01:00";
+}
+
+function gigDate(iso){
+  const [y,m,d]=iso.split("-");
+  return Number(d)+"."+Number(m)+"."+y+".";
+}
+
+function renderGigs(){
+  const ol=$("#gigs"); if(!ol) return;
+  const lang=document.documentElement.lang==="en"?"en":"hr";
+  ol.innerHTML="";
+  [...GIGS].sort((a,b)=>b.d.localeCompare(a.d)).forEach(g=>{
+    const li=document.createElement("li");
+    const dd=document.createElement("span");
+    dd.className="gigs__d"; dd.textContent=gigDate(g.d);
+    const tt=document.createElement("span");
+    tt.className="gigs__t";
+    tt.textContent=[g.city,g.place].filter(Boolean).join(" - ");
+    const naziv=g[lang]||g.hr||"";
+    const dodatak=[naziv,g.t].filter(Boolean).join(" \u00b7 ");
+    if(dodatak){
+      const em=document.createElement("em");
+      em.textContent=" \u00b7 "+dodatak;
+      tt.appendChild(em);
+    }
+    li.appendChild(dd); li.appendChild(tt);
+    ol.appendChild(li);
+  });
+}
+
+/* Event podaci u postojeci JSON-LD, da trazilice mogu prikazati svirke */
+function addEventsLD(){
+  const el=$("#ld"); if(!el||!GIGS.length) return;
+  let data;
+  try{ data=JSON.parse(el.textContent); }catch(e){ return; }
+  const base=(data.url||"").replace(/\/$/,"");
+  const bend={"@type":"MusicGroup","name":"Isaiah 35","@id":base+"/#isaiah35"};
+  data["@id"]=base+"/#isaiah35";
+  data.event=GIGS.map(g=>{
+    const ev={
+      "@type":"MusicEvent",
+      "name":"Isaiah 35"+(g.hr?" - "+g.hr:""),
+      "startDate":g.d+(g.t?"T"+g.t+":00"+hrOffset(g.d):""),
+      "eventStatus":"https://schema.org/EventScheduled",
+      "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+      "location":{
+        "@type":"Place",
+        "name":g.place||g.city,
+        "address":{"@type":"PostalAddress","addressLocality":g.city,"addressCountry":"HR"}
+      },
+      "performer":bend,
+      "organizer":bend,
+      "url":base+"/#nastupi"
+    };
+    if(data.image) ev.image=data.image;
+    return ev;
+  });
+  el.textContent=JSON.stringify(data,null,2);
+}
+
 /* ================= lightbox ================= */
 function initLightbox(){
   const gal=$("#gal"), lb=$("#lb"), box=$("#lbImg"), cap=$("#lbCap");
@@ -454,5 +543,5 @@ function initImgGuard(){
 /* ================= go ================= */
 document.addEventListener("DOMContentLoaded",()=>{
   $("#yr").textContent=new Date().getFullYear();
-  renderPhones();initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
+  renderPhones();renderGigs();addEventsLD();initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
 });

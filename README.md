@@ -42,6 +42,20 @@ Za obrade izostavi `own` i napiši `hr:"obrada: Original — Autor"`.
 { n:"Ime Prezime", hr:"uloga", en:"role" }
 ```
 
+### 3b. Nastupi — `GIGS`
+
+```js
+const GIGS = [
+  { d:"2026-08-14", t:"21:00", place:"Trg kneza Branimira", city:"Vodice",
+    hr:"Naziv događaja", en:"Event name" }
+];
+```
+
+Dodaj red i to je sve. Iz istog niza rade se **i popis na stranici i podaci za
+tražilice** (`MusicEvent` u JSON-LD-u), pa se ne mogu razići. `t`, `place` i
+`en` smiju izostati. Datum ide u obliku `YYYY-MM-DD`, a ljetno računanje vremena
+se postavlja samo.
+
 ### 4. Tekstovi (HR / EN) — `T`
 
 Svaki ključ postoji dvaput, pod `hr` i pod `en`. U HTML-u se veže preko `data-i18n="kljuc"`.
