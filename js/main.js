@@ -11,6 +11,8 @@ const CFG = {
     { n:"Mate",   p:"+385 95 1999 798" },
     { n:"Srđana", p:"+385 98 814 201" }
   ],
+  studio:    "Antonio Digital Footprint",             // potpis izrade u podnozju
+  studioUrl: "",                                      // adresa studija; prazno = samo tekst, bez linka
   heroVideo: "assets/video/hero",
   featured:  "QsXkohOEkKs"
 };
@@ -97,7 +99,7 @@ const T = {
     "form.msg":"Poruka","form.send":"Pošalji upit",
     "form.note":"Otvara tvoj mail program s ispunjenom porukom.",
     "foot.verse":"„I bit će tamo staza, put, i zvat će se Sveti put.” - Iz 35,8",
-    "foot.top":"Na vrh ↑"
+    "foot.navH":"Stranica","foot.listenH":"Slušaj i prati","foot.by":"Izrada","foot.top":"Na vrh ↑"
   },
   en: {
     "doc.title":"Isaiah 35 - worship collective from Šibenik, Croatia",
@@ -132,7 +134,7 @@ const T = {
     "form.msg":"Message","form.send":"Send enquiry",
     "form.note":"Opens your mail app with the message filled in.",
     "foot.verse":"“And a highway shall be there, and it shall be called the Way of Holiness.” - Isaiah 35:8",
-    "foot.top":"Back to top ↑"
+    "foot.navH":"Pages","foot.listenH":"Listen and follow","foot.by":"Built by","foot.top":"Back to top ↑"
   }
 };
 
@@ -152,6 +154,7 @@ function setLang(lang,push=true){
   const md=$('meta[name="description"]'); if(md&&d["doc.desc"]) md.setAttribute("content",d["doc.desc"]);
   $$(".lang button").forEach(b=>b.classList.toggle("is-on",b.dataset.lang===lang));
   if(typeof renderGigs==="function") renderGigs();
+  if(typeof renderMadeBy==="function") renderMadeBy();
   try{localStorage.setItem("i35lang",lang)}catch(e){}
   if(push){
     const u=new URL(location.href);
@@ -200,12 +203,22 @@ function applyLinks(){
       svg.setAttribute("class","stream__ico");
       ico.replaceWith(svg);
     }
-    if(el.tagName==="A" && !el.getAttribute("href")?.startsWith("#")){
+    // Adresu postavljamo uvijek. Ranije se preskakalo sve sto u HTML-u vec
+    // ima href koji pocinje s "#", a svi ti linkovi imaju href="#" kao
+    // zamjenu, pa kartice i mail nisu nikamo vodili.
+    if(el.tagName==="A"){
       el.href=href;
-      if(!href.startsWith("mailto:")&&!href.startsWith("tel:")){el.target="_blank";el.rel="noopener"}
+      if(href.startsWith("mailto:")||href.startsWith("tel:")){
+        el.removeAttribute("target"); el.removeAttribute("rel");
+      } else {
+        el.target="_blank"; el.rel="noopener";
+      }
     }
     const row=el.closest(".contacts li"); if(row){row.hidden=false;el.textContent=CFG[k];}
-    if(el.classList.contains("btn")&&k==="youtube"){ el.href="#glazba"; }
+    // hero gumb vodi na sekciju Glazba, ne izvan stranice
+    if(el.classList.contains("btn")&&k==="youtube"){
+      el.href="#glazba"; el.removeAttribute("target"); el.removeAttribute("rel");
+    }
   });
 
   // social ikone u kontaktu
@@ -400,6 +413,23 @@ function initPlaceholders(){
 
 
 
+
+/* ================= potpis izrade ================= */
+function renderMadeBy(){
+  const box=$("#madeBy"); if(!box) return;
+  const ime=CFG.studio||""; if(!ime){ box.textContent=""; return; }
+  const lang=document.documentElement.lang==="en"?"en":"hr";
+  const rijec=(T[lang]&&T[lang]["foot.by"])||"Izrada";
+  box.textContent=rijec+": ";
+  if(CFG.studioUrl){
+    const a=document.createElement("a");
+    a.href=CFG.studioUrl; a.target="_blank"; a.rel="noopener";
+    a.textContent=ime; box.appendChild(a);
+  } else {
+    box.appendChild(document.createTextNode(ime));
+  }
+}
+
 /* ================= nastupi + Event podaci ================= */
 
 /* ljetno racunanje vremena u Hrvatskoj: od zadnje nedjelje u ozujku
@@ -543,5 +573,5 @@ function initImgGuard(){
 /* ================= go ================= */
 document.addEventListener("DOMContentLoaded",()=>{
   $("#yr").textContent=new Date().getFullYear();
-  renderPhones();renderGigs();addEventsLD();initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
+  renderPhones();renderGigs();renderMadeBy();addEventsLD();initNav();initPlayer();initLang();initHeroVideo();initForm();initPlaceholders();initLightbox();initImgGuard();initReveal();
 });

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=18">
+<link rel="stylesheet" href="css/styles.css?v=20">
 </head>
 <body>
 
@@ -224,11 +224,39 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__in">
-    <img class="foot__logo" src="assets/img/logo-light.png?v=2" alt="" width="900" height="898">
-    <p class="foot__verse" data-i18n="foot.verse">„I bit će tamo staza, put, i zvat će se Sveti put.” - Iz 35,8</p>
+  <div class="wrap">
+    <div class="foot__top">
+
+      <div class="foot__brand">
+        <img class="foot__logo" src="assets/img/logo-light.png?v=2" alt="Isaiah 35" width="900" height="898">
+        <p class="foot__verse" data-i18n="foot.verse">„I bit će tamo staza, put, i zvat će se Sveti put.” - Iz 35,8</p>
+      </div>
+
+      <nav class="foot__nav" aria-label="Podnožje">
+        <h4 class="foot__h" data-i18n="foot.navH">Stranica</h4>
+        <ul>
+          <li><a href="#o-nama"  data-i18n="nav.about">O nama</a></li>
+          <li><a href="#glazba"  data-i18n="nav.music">Glazba</a></li>
+          <li><a href="#nastupi" data-i18n="nav.live">Nastupi</a></li>
+          <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot__contact">
+        <h4 class="foot__h" data-i18n="foot.listenH">Slušaj i prati</h4>
+        <ul>
+          <li><a data-link="youtube" href="#">YouTube</a></li>
+          <li><a data-link="spotify" href="#">Spotify</a></li>
+          <li><a data-link="instagram" href="#">Instagram</a></li>
+        </ul>
+        <p class="foot__mail"><a data-link="email" href="#">isaiah35music@gmail.com</a></p>
+      </div>
+
+    </div>
+
     <div class="foot__row">
       <span>© <span id="yr">2026</span> Isaiah 35 · Šibenik</span>
+      <span class="foot__by" id="madeBy"></span>
       <a href="#home" data-i18n="foot.top">Na vrh ↑</a>
     </div>
   </div>
@@ -290,6 +318,6 @@
   <button class="lb__nav lb__nav--n" id="lbN" type="button" aria-label="Sljedeca">&#8250;</button>
   <p class="lb__note" data-i18n="lb.note">Fotografije © Isaiah 35 · sva prava pridržana</p>
 </div>
-<script src="js/main.js?v=18"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>
