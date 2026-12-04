@@ -510,3 +510,9 @@ body.lb-open{overflow:hidden}
   .foot__row{grid-template-columns:1fr;justify-items:start;gap:10px}
   .foot__copy,.foot__up,.foot__by{justify-self:start;text-align:left}
 }
+
+/* na uzim ekranima je mreza dvostupacna: zadnja ploca se rastegne
+   preko oba stupca da zadnji red ne ostane upola prazan */
+@media (max-width:859px){
+  .gal__i:last-child{grid-column:1 / -1}
+}

@@ -79,7 +79,7 @@ Zamijeni ih fotkama - isti naziv, isti folder, gotovo. Široke ~1400 px, JPG, do
 
 ### 5b. Galerija i lightbox
 
-Slike u galeriji su WebP, u dvije verzije po fotografiji:
+Galerija ima devet fotografija (mreza se cisto popuni s 5 ili 9). Svaka je WebP u dvije verzije:
 `band-N.webp` (ono sto se vidi u mrezi) i `band-N-full.webp` (1800 px, otvara se na klik).
 Da zamijenis fotografiju, prepisi oba fajla i podigni `?v=` broj u `index.html`.
 
