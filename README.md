@@ -55,8 +55,16 @@ Zamijeni ih fotkama — isti naziv, isti folder, gotovo. Široke ~1400 px, JPG, 
 
 ### 6. Hero video
 
-`assets/video/hero.mp4` + `hero.webm` — 18 s, bez zvuka, ping-pong loop (nema vidljivog skoka).
-Isključuje se sam na `prefers-reduced-motion` i na Data Saveru; tada ostaje `assets/img/hero-poster.jpg`.
+`assets/video/hero.mp4` + `hero.webm` — 15,5 s, bez zvuka, montaža od 9 kadrova iz spota
+*HVALA TI* (2025.): po otprilike 2 sekunde po članu dok svira ili pjeva, zadnji kadar je cijeli bend.
+Prijelazi su kratke blende, a redoslijed kadrova složen je tako da lice sljedećeg kadra počinje
+blizu mjesta gdje je oko stalo u prethodnom — zato rezovi ne „bodu“. Počinje i završava zatamnjeno,
+pa se vrti u krug bez vidljivog skoka.
+
+Isključuje se sam na Data Saveru; tada ostaje `assets/img/hero-poster.jpg`.
+Namjerno se **ne** isključuje na `prefers-reduced-motion` — na Windowsima je ta postavka vezana
+uz animacije sustava, pa bi hero nestao većini desktop korisnika. Povratak: vrati provjeru
+u `initHeroVideo()` u `js/main.js`.
 
 ---
 
@@ -75,10 +83,12 @@ Push na `main` → GitHub Pages objavi za ~1 minutu.
 
 ## Porijeklo materijala
 
-- **Logo** u `assets/img/logo-light.png` prerađen je iz službenog logotipa benda
-  (bijela pozadina maknuta, crni dio prebojan u svijetlo radi tamne pozadine).
-  Mark u navigaciji je SVG crtan po motivu zraka iz logotipa.
-- **Hero video i fotografije u galeriji** izrezani su iz službenih videa benda
-  (*BLAGOSLOV*, 2022. i *HVALA TI*, 2025.).
+- **Logo** — `assets/img/wordmark.png` je natpis „Isaiah35" izvučen iz thumbnaila spota
+  *HVALA TI* (bijeli tekst s prozirnom pozadinom); koristi se u headeru.
+  `assets/img/logo-light.png` je profilna ikona benda s društvenih mreža, prebačena na
+  prozirnu pozadinu i prebojana za tamnu podlogu; koristi se u footeru i kao favicon.
+  Ako bend pošalje originalne datoteke (SVG ili PNG s alfom), zamijeni ta dva fajla —
+  ostalo ne treba dirati.
+- **Hero video i fotografije u galeriji** izrezani su iz službenog spota *HVALA TI* (2025.).
 - **Autorska prava:** pjesme označene s AUTORSKA su djela članova benda; ostale su obrade
   i originalni autori navedeni su uz svaku pjesmu. Tekstovi pjesama namjerno **nisu** na stranici.

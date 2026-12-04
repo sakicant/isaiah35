@@ -70,7 +70,7 @@ const T = {
     "about.pil1.h":"Slavljenje","about.pil1.p":"Glazba je prvo molitva, a onda nastup. Tako i pišemo.",
     "about.pil2.h":"Zajedništvo","about.pil2.p":"Otvoreni smo za suradnju s glazbenicima iz cijele Hrvatske i regije.",
     "about.rosterH":"Postava","music.own":"autorska","music.playing":"svira","about.pil3.h":"Radosna vijest","about.pil3.p":"Pjesme na hrvatskom, jasne i razumljive, za svakoga u publici.",
-    "music.eyebrow":"02 — Glazba","music.h2":"Poslušaj, pa prosudi",
+    "music.eyebrow":"02 — Glazba","music.h2":"Pusti i ostani malo",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videi i live snimke","music.spSub":"Singlovi i playliste","music.igSub":"Najave i backstage",
     "live.eyebrow":"03 — Nastupi","live.h2":"Gdje smo bili, gdje idemo",
@@ -80,7 +80,7 @@ const T = {
     "contact.eyebrow":"04 — Kontakt","contact.h2":"Javi se. Odgovaramo brzo.",
     "contact.lede":"Za svirke, suradnje, snimanja ili samo da se pozdravimo — pošalji par rečenica o događaju, datumu i mjestu.",
     "contact.email":"E-mail","contact.phone":"Telefon","contact.base":"Baza",
-    "form.name":"Ime i prezime","form.from":"Župa / organizator","form.when":"Datum i mjesto",
+    "form.name":"Ime i prezime","form.from":"Organizator","form.when":"Datum i mjesto",
     "form.msg":"Poruka","form.send":"Pošalji upit",
     "form.note":"Otvara tvoj mail program s ispunjenom porukom.",
     "foot.verse":"„I bit će tamo staza, put, i zvat će se Sveti put.” — Iz 35,8",
@@ -104,7 +104,7 @@ const T = {
     "about.pil1.h":"Worship","about.pil1.p":"The music is prayer first, a performance second. We write it that way.",
     "about.pil2.h":"Community","about.pil2.p":"Open to working with musicians from across Croatia and the wider region.",
     "about.rosterH":"Line-up","music.own":"original","music.playing":"now playing","about.pil3.h":"Good News","about.pil3.p":"Songs in Croatian — plain and clear, for everyone in the room.",
-    "music.eyebrow":"02 — Music","music.h2":"Press play and decide for yourself",
+    "music.eyebrow":"02 — Music","music.h2":"Press play and stay a while",
     "music.videoNote":"Official video · YouTube",
     "music.ytSub":"Videos and live sets","music.spSub":"Singles and playlists","music.igSub":"Announcements and backstage",
     "live.eyebrow":"03 — Live","live.h2":"Where we have played, where we are going",
@@ -114,7 +114,7 @@ const T = {
     "contact.eyebrow":"04 — Contact","contact.h2":"Get in touch. We reply fast.",
     "contact.lede":"For shows, collaborations, recordings or just to say hello — send a few lines about the event, the date and the place.",
     "contact.email":"E-mail","contact.phone":"Phone","contact.base":"Based in",
-    "form.name":"Full name","form.from":"Parish / organiser","form.when":"Date and place",
+    "form.name":"Full name","form.from":"Organiser","form.when":"Date and place",
     "form.msg":"Message","form.send":"Send enquiry",
     "form.note":"Opens your mail app with the message filled in.",
     "foot.verse":"“And a highway shall be there, and it shall be called the Way of Holiness.” — Isaiah 35:8",
@@ -303,8 +303,9 @@ function initHeroVideo(){
   v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload="metadata";
   v.setAttribute("aria-hidden","true");
   v.className="hero__video";
-  v.poster="assets/img/hero-poster.jpg";
-  v.innerHTML=`<source src="${CFG.heroVideo}.webm" type="video/webm"><source src="${CFG.heroVideo}.mp4" type="video/mp4">`;
+  v.poster="assets/img/hero-poster.jpg?v=2";
+  const q="?v=2";  // podigni broj kad zamijenis hero video, da preglednici ne serviraju stari iz cachea
+  v.innerHTML=`<source src="${CFG.heroVideo}.webm${q}" type="video/webm"><source src="${CFG.heroVideo}.mp4${q}" type="video/mp4">`;
   v.addEventListener("loadeddata",()=>v.classList.add("is-on"),{once:true});
   v.addEventListener("error",()=>v.remove());
   bg.prepend(v);
