@@ -19,10 +19,20 @@ const CFG = {
   spotify:   "https://open.spotify.com/artist/2w8mKqBdzveJeXG5ONq4vE",
   instagram: "https://www.instagram.com/isaiah35music/",
   email:     "isaiah35music@gmail.com",
-  phone:     "",            // prazno = red se sakrije
-  featured:  "QsXkohOEkKs"  // video koji svira na vrhu sekcije Glazba
+  phones: [                                   // kontakt osobe, redom kako stoje
+    { n:"Mate",   p:"+385 95 1999 798" },
+    { n:"Srdana", p:"+385 98 814 201" }
+  ],
+  studio:    "Antonio Digital Footprint",     // potpis izrade u podnozju
+  studioUrl: "",                              // adresa studija; prazno = samo tekst
+  heroVideo: "assets/video/hero",
+  featured:  "QsXkohOEkKs"                    // video koji svira na vrhu sekcije Glazba
 };
 ```
+
+Prazan `studioUrl` znaci da se potpis ispisuje kao obican tekst, bez linka.
+Red u `phones` se mice brisanjem reda; ako niz ostane prazan, nestaju i redovi na stranici.
+
 Prazan link = kartica se sama ugasi, red u kontaktu nestane. Ništa se ne lomi.
 Spotify embed se gradi automatski iz `CFG.spotify` - radi i za album i za playlistu.
 
