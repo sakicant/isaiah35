@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pillars li:hover{background:var(--ink-3)}
 .pillars h3{font-family:var(--ff-d);font-size:1.08rem;font-weight:600;margin:0 0 6px;color:var(--gold)}
 .pillars p{margin:0;font-size:15px;color:var(--bone-faint);max-width:none}
-@media (min-width:720px){.pillars{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:720px){.pillars{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== PLAYER ===== */
 .player{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:16/9}
@@ -302,9 +302,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     background:rgba(10,14,20,.97);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
     padding:8px 0 18px;
-    transform:translateY(-120%);transition:transform .38s var(--ease);
+    /* -100% - visina headera: tako panel uvijek izade van ekrana.
+       Prije je bilo -120% pa je kod niskog izbornika donji rub ostajao
+       vidljiv kao crta preko headera. */
+    transform:translateY(calc(-100% - 76px));
+    visibility:hidden;pointer-events:none;
+    transition:transform .38s var(--ease),visibility 0s linear .38s;
   }
-  .menu.is-open{transform:none}
+  .menu.is-open{
+    transform:none;visibility:visible;pointer-events:auto;
+    transition:transform .38s var(--ease),visibility 0s;
+  }
   .menu a{padding:15px var(--pad);font-size:17px;font-family:var(--ff-d);color:var(--bone)}
   .menu a::after{display:none}
   body.menu-open{overflow:hidden}

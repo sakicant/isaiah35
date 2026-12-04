@@ -3,7 +3,7 @@
 Jednostranična statična stranica kršćanskog **worship collectivea Isaiah 35** iz Šibenika.
 Hrvatski + engleski, bez builda, bez frameworka. Hosta se na GitHub Pages.
 
-**Live:** https://sakicant.github.io/isaiah35/
+**Live:** https://isaiah35.vercel.app/
 
 ---
 

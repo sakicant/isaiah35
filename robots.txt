@@ -12,4 +12,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://sakicant.github.io/isaiah35/sitemap.xml
+Sitemap: https://isaiah35.vercel.app/sitemap.xml
